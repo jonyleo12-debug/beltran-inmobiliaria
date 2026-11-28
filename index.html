@@ -717,6 +717,10 @@ footer .pie b { color: #b4c1ee; font-weight: 500; }
 .mv-card p { margin: 0; font-size: 16px; line-height: 1.9; color: #c9cee0; }
 .mv-card p b { color: #fff; font-weight: 600; }
 @media (max-width: 760px) { .mv-grid { grid-template-columns: 1fr; } }
+
+/* sin columna de miniaturas: la foto ocupa todo el ancho en cualquier tamaño */
+.ficha > .gal2, .ficha > .gal2:not(.inicio) { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; }
+@media (min-width: 761px) { .ficha:has(> .gal2) > .cerrar { right: 18px !important; top: 18px !important; } }
 </style>
 </head>
 <body>
