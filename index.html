@@ -904,6 +904,21 @@ footer .pie b { color: #b4c1ee; font-weight: 500; }
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const usd = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const ESTADO = { Disponible: 'En venta', Reservada: 'Reservado', Vendida: 'Vendido' };
+  // Video adaptativo: usa las calidades (HLS) si ya están listas; si no, el video original.
+  let hlsLib = null;
+  const cargarHls = () => hlsLib || (hlsLib = new Promise((ok, mal) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js'; sc.onload = () => ok(window.Hls); sc.onerror = mal; document.head.appendChild(sc); }));
+  async function verVideo(v, hlsUrl, mp4) {
+    const original = () => { v.src = mp4; v.play().catch(() => {}); return null; };
+    if (!hlsUrl) return original();
+    try { const r = await fetch(hlsUrl, { cache: 'no-store' }); if (!r.ok) return original(); } catch (e) { return original(); }
+    if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = hlsUrl; v.play().catch(() => {}); return null; }
+    try {
+      const Hls = await cargarHls(); if (!Hls || !Hls.isSupported()) return original();
+      const h = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+      h.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { try { h.destroy(); } catch (_) {} original(); } });
+      h.loadSource(hlsUrl); h.attachMedia(v); h.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {})); return h;
+    } catch (e) { return original(); }
+  }
   const SERV = { luz: 'Luz', agua: 'Agua potable', alcantarillado: 'Alcantarillado', internet: 'Internet', carretera: 'Vía asfaltada' };
   const SV = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
   const SERV_ICO = { luz: SV('M13 2 4.5 13.5H11L10 22l8.5-11.5H12z'), agua: SV('M12 3c3 4 6 7.4 6 11a6 6 0 0 1-12 0c0-3.6 3-7 6-11z'), alcantarillado: SV('M3 8h7v8H3zM10 12h11M17 9v6M3 20h18'), internet: SV('M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0M12 19.5h.01'), carretera: SV('M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v2') };
@@ -1185,8 +1200,10 @@ footer .pie b { color: #b4c1ee; font-weight: 500; }
       new MutationObserver(sync).observe(img, { attributes: true, attributeFilter: ['src'] });
       pp.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const k = +b.dataset.k; if (k === 0) { gal.classList.add('inicio'); pintarG(); return; } gal.classList.remove('inicio'); while (ord[0] !== k) ord.push(ord.shift()); pasos = 1; pintarG(); }); } }
     { const pl = d.querySelector('.p-play'); if (pl) pl.addEventListener('click', (e) => { e.stopPropagation();
-        const capa = document.createElement('div'); capa.className = 'vid-capa'; capa.innerHTML = `<button class="vid-x" type="button" aria-label="Cerrar video">×</button><video src="${esc(p.videos[0])}" controls autoplay playsinline></video>`;
-        const quitar = () => { const v = capa.querySelector('video'); try { v.pause(); } catch (_) {} capa.remove(); document.removeEventListener('keydown', esc1, true); };
+        const capa = document.createElement('div'); capa.className = 'vid-capa'; capa.innerHTML = `<button class="vid-x" type="button" aria-label="Cerrar video">×</button><video controls autoplay playsinline></video>`;
+        const v = capa.querySelector('video'); let hls = null;
+        verVideo(v, (p.videosHls || [])[0], p.videos[0]).then((h) => { hls = h; });
+        const quitar = () => { try { v.pause(); } catch (_) {} if (hls) try { hls.destroy(); } catch (_) {} capa.remove(); document.removeEventListener('keydown', esc1, true); };
         const esc1 = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); quitar(); } };
         capa.addEventListener('click', (ev) => { if (ev.target === capa || ev.target.closest('.vid-x')) quitar(); });
         document.addEventListener('keydown', esc1, true); document.body.appendChild(capa); }); }
