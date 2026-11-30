@@ -1099,7 +1099,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
       <div class="mp-dir">${ICO.pin}<span>${esc(p.dir || 'Puyo, Pastaza')}</span></div>
       ${datosHtml(p, 3) ? `<div class="datos">${datosHtml(p, 3)}</div>` : ''}
       ${servs.length ? `<div class="mp-servs">${servs.map((k) => `<span>${SERV_ICO[k] || ''}${esc(SERV[k])}</span>`).join('')}</div>` : ''}
-      <div class="mp-acc"><a class="btn btn-acento" href="#p/${esc(p.id)}">Ver propiedad<span class="fl">${FLECHA}</span></a>${dest ? `<a class="btn btn-borde" href="${dest}" target="_blank" rel="noopener">Cómo llegar ↗</a>` : ''}</div></div>
+      <div class="mp-acc">${dest ? `<a class="btn btn-borde" href="${dest}" target="_blank" rel="noopener">Cómo llegar ↗</a>` : ''}<a class="btn btn-acento" href="#p/${esc(p.id)}">Ver propiedad<span class="fl">${FLECHA}</span></a></div></div>
       <button class="mp-cerrar" type="button" aria-label="Cerrar">×</button>`;
     box.hidden = false; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
     box.querySelector('.mp-cerrar').addEventListener('click', cerrarPop);
