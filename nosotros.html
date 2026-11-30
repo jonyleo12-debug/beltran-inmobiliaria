@@ -816,7 +816,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   $('anio').textContent = new Date().getFullYear();
   const waUrl = (msg) => CFG.whatsapp ? `https://wa.me/${String(CFG.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(msg)}` : './#contacto';
   document.querySelectorAll('.wa-link').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Hola'); if (CFG.whatsapp) { a.target = '_blank'; a.rel = 'noopener'; } });
-  [['r-fb', 'facebook'], ['r-ig', 'instagram'], ['r-tt', 'tiktok']].forEach(([id, k]) => { const a = $(id); if (a && CFG[k]) a.href = CFG[k]; });
+  [['r-fb', 'facebook'], ['r-ig', 'instagram'], ['r-tt', 'tiktok']].forEach(([id, k]) => { const a = $(id); if (a) { if (CFG[k]) a.href = CFG[k]; else a.hidden = true; } });
   const cab = $('cab'); cab.classList.add('solida', 'logo-ver');
   const hamb = $('hamb'); hamb.addEventListener('click', () => { const on = document.body.classList.toggle('menu'); hamb.setAttribute('aria-expanded', String(on)); hamb.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú'); });
   $('menu').addEventListener('click', (e) => { if (e.target.closest('a')) document.body.classList.remove('menu'); });
