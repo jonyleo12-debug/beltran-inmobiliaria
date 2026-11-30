@@ -732,6 +732,19 @@ footer .pie b { color: #b4c1ee; font-weight: 500; }
 .vid-capa video { max-width: 100%; max-height: 100%; border-radius: 16px; background: #000; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); }
 .vid-x { position: absolute; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #161c35; font-size: 26px; line-height: 1; cursor: pointer; }
 @keyframes vidEntra { from { opacity: 0; } to { opacity: 1; } }
+
+/* Acento papaya (regla 60-30-10): solo botones principales, énfasis y detalles pequeños */
+:root { --papaya: #ff8a3d; --papaya-2: #f2672a; --papaya-luz: #ffb27a; }
+.btn-acento, .cform .enviar { background: linear-gradient(135deg, var(--papaya-luz), var(--papaya) 45%, var(--papaya-2)); color: #1a1208; box-shadow: 0 14px 30px -14px rgba(242, 103, 42, .85); }
+.btn-acento:hover { box-shadow: 0 18px 36px -12px rgba(242, 103, 42, 1); }
+.hero h1 em, .tit em, .sp-img h1 em, .sp-txt em { color: var(--papaya); }
+.ceja { color: var(--papaya); }
+.progreso { background: linear-gradient(90deg, var(--papaya-2), var(--papaya)); }
+.qs-raya, .ms-cont .qs-raya, .mv-cab .qs-raya { background: var(--papaya); }
+.serv-btn { border-color: var(--papaya); } .serv-btn:hover { background: var(--papaya); color: #1a1208; }
+.dest-puntos i.act, .sp-tabs button::after { background: var(--papaya); }
+.sp-tabs button[aria-pressed="true"] { color: var(--papaya); }
+.cab nav a.enl::after { background: var(--papaya); }
 </style>
 </head>
 <body>
