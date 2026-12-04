@@ -12,7 +12,7 @@ window.BELTRAN = {
   // Página Graba tu propiedad: cada modelo con su foto y su video (al tocarla se reproduce en grande).
   // video: .mp4 en assets/videos/ o enlace de YouTube; titulo: nombre de la grabación
   equipoGrabacion: [
-    // { nombre: 'Nombre Apellido', rol: 'Modelo', foto: 'assets/equipo/nombre.jpg', video: 'https://youtu.be/XXXXXXXXXXX', titulo: 'Casa en Puyo' },
+    // { nombre: 'Nombre Apellido', rol: 'Modelo', foto: 'assets/equipo/nombre.jpg', video: 'https://youtu.be/XXXXXXXXXXX', titulo: 'Casa en Puyo', frase: 'Frase corta del modelo' },
   ],
   gmapsKey: 'AIzaSyD8bd2dwCk5fX03gDldDfof1skf81ySl28'
 };
