@@ -1196,7 +1196,7 @@ body:has(.gb) { background: #f6f7fb; }
         <span class="gb-pf-num" id="gb-pf-num"></span>
         <h3 class="gb-pf-nom" id="gb-pf-nom"></h3>
         <div class="gb-pf-foto" id="gb-pf-foto"></div>
-        <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#gb-player">Ver su grabación</a></div>
+        <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#modelos">Ver su grabación</a></div>
         <div class="gb-pf-video" id="gb-pf-video" hidden><button type="button" class="gb-pf-cerrar" id="gb-pf-cerrar" aria-label="Cerrar video">×</button><div class="gb-pf-pant" id="gb-pf-pant"></div></div>
         <div class="gb-tabs" id="gb-tabs" role="tablist" aria-label="Elige un modelo"></div>
       </div>
@@ -1209,22 +1209,14 @@ body:has(.gb) { background: #f6f7fb; }
     </div>
     <figure class="gb-dron"><img src="assets/equipos/avata2-estela.png" alt="Dron DJI Avata 2" width="1552" height="593"><figcaption>DJI Avata 2</figcaption></figure>
     <div class="gb-fila">
-      <a class="gb-foto" href="#equipos"><img src="assets/equipos/insta360x4.png" alt="Cámara Insta360 X4"><span>Insta360 X4</span></a>
-      <a class="gb-foto oscura" href="#equipos"><img src="assets/equipos/osmo7.png" alt="Estabilizador DJI Osmo Mobile 7"><span>Osmo Mobile 7</span></a>
+      <a class="gb-foto" href="#modelos"><img src="assets/equipos/insta360x4.png" alt="Cámara Insta360 X4"><span>Insta360 X4</span></a>
+      <a class="gb-foto oscura" href="#modelos"><img src="assets/equipos/osmo7.png" alt="Estabilizador DJI Osmo Mobile 7"><span>Osmo Mobile 7</span></a>
       <div class="gb-promo">
         <img src="assets/logo.png" alt="Beltrán Inmobiliaria">
         <h2>Recorrido 360°</h2>
         <a class="gb-cta wa-link" href="./#contacto" data-msg="Hola, quisiera un recorrido 360° de mi propiedad.">Saber más</a>
-        <a class="gb-flecha" href="#equipos" aria-label="Ver nuestros equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="gb-flecha" href="#modelos" aria-label="Ver nuestros equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
-    </div>
-  </section>
-  <section class="gb-crew" id="equipos">
-    <div class="gb-crew-der">
-      <span class="gb-ceja">Grabaciones</span>
-      <h2>Lo que hemos grabado.</h2>
-      <p class="gb-crew-sub" id="gb-vtit">Elige un modelo para ver su video.</p>
-      <div class="gb-player" id="gb-player"></div>
     </div>
   </section>
   <div class="gb-pie"><a class="nos-volver" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>Volver al inicio</a></div>
@@ -1273,7 +1265,7 @@ body:has(.gb) { background: #f6f7fb; }
     else if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) player.innerHTML = `<video src="${esc(u)}" controls playsinline preload="metadata"${g.portada ? ` poster="${esc(g.portada)}"` : ''}${auto ? ' autoplay' : ''}></video>`;
     else if (yt(u)) player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt(u)}?rel=0${auto ? '&autoplay=1' : ''}" title="${esc(g.titulo || g.nombre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     else player.innerHTML = `<a class="gb-pronto" href="${esc(u)}" target="_blank" rel="noopener"><i>${PLAY}</i><span>Ver la grabación de ${esc(g.nombre)}</span></a>`;
-    if (conTitulo) vtit.textContent = [g.titulo, pend(g) ? '' : g.nombre].filter(Boolean).join(' · ') || 'Elige un modelo para ver su video.';
+    if (conTitulo && vtit) vtit.textContent = [g.titulo, pend(g) ? '' : g.nombre].filter(Boolean).join(' · ') || 'Elige un modelo para ver su video.';
   };
   function cerrarPf() { const v = $('gb-pf-video'); if (!v) return; v.hidden = true; $('gb-pf-pant').innerHTML = ''; perfil.classList.remove('viendo'); }
   const elegir = (k, auto) => {
@@ -1287,7 +1279,6 @@ body:has(.gb) { background: #f6f7fb; }
     $('gb-pf-frase').textContent = g.frase || 'Recorro cada propiedad para que la conozcas como si estuvieras ahí: los espacios, la luz y cada detalle que hace especial a tu futuro hogar.';
     perfil.classList.remove('cambia'); void perfil.offsetWidth; perfil.classList.add('cambia');
     cerrarPf();
-    video(g, auto);
   };
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...tabs.children].indexOf(b), false); });
   tabs.addEventListener('keydown', (e) => {
