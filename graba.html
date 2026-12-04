@@ -1026,6 +1026,34 @@ body:has(.gb) { background: #f6f7fb; }
   .gb-pf-num { right: 22px; }
   .gb-tabs { left: 16px; right: 16px; bottom: 18px; }
 }
+
+.gb-crew-izq { padding: 0; display: flex; flex-direction: column; }
+.gb-crew-izq > .gb-ceja, .gb-crew-izq > h2, .gb-crew-izq > .gb-crew-sub { display: none; }
+.gb-perfil { margin: 0; flex: 1; height: auto; min-height: clamp(560px, 44vw, 880px); box-shadow: none; }
+.gb-pf-ceja { position: absolute; z-index: 2; left: clamp(16px, 4vw, 72px); top: clamp(40px, 4vw, 80px); font: 600 clamp(10.5px, .7vw, 13px) var(--cuerpo); letter-spacing: .3em; text-transform: uppercase; color: #ff8a3d; }
+.gb-pf-nom { top: 22%; }
+.gb-pf-txt { top: 34%; }
+.gb-pf-num { top: clamp(36px, 3.6vw, 74px); }
+@media (max-width: 900px) {
+  .gb-perfil { min-height: 0; padding-top: 70px; }
+  .gb-pf-ceja { left: 22px; top: 30px; }
+  .gb-pf-nom, .gb-pf-txt { top: auto; }
+  .gb-pf-num { top: 28px; }
+}
+
+.gb-crew-der { padding: 0; display: flex; flex-direction: column; }
+#equipos.gb-crew { padding: 0; }
+.gb-crew-der > .gb-ceja, .gb-crew-der > h2, .gb-crew-der > .gb-crew-sub { position: relative; z-index: 2; margin-left: clamp(16px, 4vw, 72px); margin-right: clamp(16px, 4vw, 72px); pointer-events: none; }
+.gb-crew-der > .gb-ceja { margin-top: clamp(40px, 4vw, 80px); }
+.gb-player { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; border-radius: 0; border: 0; box-shadow: none; }
+.gb-player .gb-pronto { padding-top: 120px; }
+.gb-crew-der:has(video, iframe) > .gb-ceja, .gb-crew-der:has(video, iframe) > h2, .gb-crew-der:has(video, iframe) > .gb-crew-sub { display: none; }
+@media (max-width: 900px) {
+  .gb-crew-der { min-height: 0; }
+  .gb-player { position: relative; inset: auto; aspect-ratio: 16 / 10; margin-top: 18px; }
+  .gb-player .gb-pronto { padding-top: 20px; }
+  .gb-crew-der { padding-bottom: 0; }
+}
 </style>
 </head>
 <body>
@@ -1076,6 +1104,7 @@ body:has(.gb) { background: #f6f7fb; }
       <p class="gb-crew-sub">Ellos recorren y presentan cada propiedad en video. Elige a uno para conocerlo y ver su grabación.</p>
       <div class="gb-perfil" id="gb-perfil">
         <i class="gb-pf-diag" aria-hidden="true"></i>
+        <span class="gb-pf-ceja">Nuestros modelos</span>
         <span class="gb-pf-num" id="gb-pf-num"></span>
         <h3 class="gb-pf-nom" id="gb-pf-nom"></h3>
         <div class="gb-pf-foto" id="gb-pf-foto"></div>
