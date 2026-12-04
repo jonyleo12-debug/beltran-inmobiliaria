@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jonyleo12-debug.github.io/beltran-inmobiliaria/assets/compartir.jpg">
 <meta name="theme-color" content="#161c35">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="assets/icono.svg?v=3"><link rel="icon" type="image/png" href="assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -842,6 +842,34 @@ body:has(.gb) footer { background: #161c35; color: #b7bbca; }
 .gb-eq-it .num { font-size: clamp(12px, .75vw, 15px); }
 .gb-eq-it { grid-template-rows: auto auto auto auto 1fr; align-content: start; }
 </style>
+<style>
+/* Paleta 60-30-10: marino de fondo, blanco hielo en tarjetas y textos, papaya en detalles. */
+body:has(.gb) { background: #161c35; }
+.gb { --papel: #161c35; --tinta: #f6f7fb; --gris: #b7bbca; background: #161c35; }
+.gb h1, .gb-sub, .gb-cols p { color: #f6f7fb; }
+.gb-sub span { color: #b7bbca; }
+.gb-cols p::before { background: #ff8a3d; }
+.gb-izq > .gb-cta { background: linear-gradient(135deg, #ffb27a, #ff8a3d 55%, #f2672a); color: #161c35; box-shadow: 0 14px 30px -14px rgba(255, 138, 61, .9); }
+.gb-dron figcaption { color: #b7bbca; }
+.gb-dron::before { inset: 4% 4% 0 10%; background: radial-gradient(closest-side, rgba(246, 247, 251, .22), rgba(246, 247, 251, .06) 60%, transparent); }
+.gb-dron img { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .35)); }
+.gb-foto, .gb-foto.oscura { background: linear-gradient(160deg, #ffffff, #e6e9f2); color: #161c35; }
+.gb-foto span { background: #161c35; color: #f6f7fb; }
+.gb-promo { background: #f6f7fb; }
+.gb-promo h2 { color: #161c35; } .gb-promo p { color: #5b6277; }
+.gb-promo .gb-cta { background: #161c35; color: #f6f7fb; box-shadow: none; }
+.gb-flecha { background: #ff8a3d; color: #161c35; }
+.gb-flecha:hover { background: #f6f7fb; }
+.gb-eq { background: #161c35; border-top: 1px solid rgba(246, 247, 251, .08); }
+.gb-eq h2 { color: #f6f7fb; }
+.gb-eq-it { background: #f6f7fb; }
+.gb-eq-it h3 { color: #161c35; } .gb-eq-it p { color: #5b6277; } .gb-eq-it ul { color: #161c35; }
+.gb-eq-it li::before { background: #ff8a3d; }
+.gb-eq-img, .gb-eq-img.oscura { background: linear-gradient(160deg, #ffffff, #e6e9f2); }
+.gb .nos-volver, .gb-eq .nos-volver { color: #f6f7fb; }
+.gb-eq .nos-volver:hover { color: #ff8a3d; }
+body:has(.gb) footer { border-top: 1px solid rgba(246, 247, 251, .08); }
+</style>
 </head>
 <body>
 <header class="cab" id="cab">
@@ -871,7 +899,7 @@ body:has(.gb) footer { background: #161c35; color: #b7bbca; }
       <p>Con un dron FPV recorremos la casa por dentro y por fuera en una sola toma, como si el comprador volara por ella.</p>
       <p>Así tu propiedad destaca en redes y en nuestra web, y llega a más compradores en menos tiempo.</p>
     </div>
-    <figure class="gb-dron"><img src="assets/equipos/avata2.png" alt="Dron DJI Avata 2" width="1446" height="551"><figcaption>DJI Avata 2</figcaption></figure>
+    <figure class="gb-dron"><img src="assets/equipos/avata2-oscuro.png" alt="Dron DJI Avata 2" width="1600" height="596"><figcaption>DJI Avata 2</figcaption></figure>
     <div class="gb-fila">
       <a class="gb-foto" href="#eq-insta"><img src="assets/equipos/insta360x4.png" alt="Cámara Insta360 X4"><span>Insta360 X4</span></a>
       <a class="gb-foto oscura" href="#eq-osmo"><img src="assets/equipos/osmo7.svg" alt="Estabilizador DJI Osmo Mobile 7"><span>Osmo Mobile 7</span></a>
