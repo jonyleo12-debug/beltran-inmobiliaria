@@ -1102,6 +1102,9 @@ body:has(.gb) { background: #f6f7fb; }
 }
 
 @media (min-width: 901px) { .gb-pf-txt { top: 20%; } }
+
+.gb-crew-top, #modelos.gb-crew { padding: 0; border-bottom: 1px solid #e3e6ee; }
+@media (max-width: 900px) { .gb-pf-txt, .gb-pf-nom { top: auto; } }
 </style>
 </head>
 <body>
@@ -1121,6 +1124,22 @@ body:has(.gb) { background: #f6f7fb; }
 </header>
 
 <main class="gb">
+  <section class="gb-crew gb-crew-top" id="modelos">
+    <div class="gb-crew-izq">
+      <span class="gb-ceja">Nuestros modelos</span>
+      <h2>Los rostros de nuestras grabaciones.</h2>
+      <p class="gb-crew-sub">Ellos recorren y presentan cada propiedad en video. Elige a uno para conocerlo y ver su grabación.</p>
+      <div class="gb-perfil" id="gb-perfil">
+        <i class="gb-pf-diag" aria-hidden="true"></i>
+        <span class="gb-pf-ceja">Nuestros modelos</span>
+        <span class="gb-pf-num" id="gb-pf-num"></span>
+        <h3 class="gb-pf-nom" id="gb-pf-nom"></h3>
+        <div class="gb-pf-foto" id="gb-pf-foto"></div>
+        <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#gb-player">Ver su grabación</a></div>
+        <div class="gb-tabs" id="gb-tabs" role="tablist" aria-label="Elige un modelo"></div>
+      </div>
+    </div>
+  </section>
   <section class="envoltura gb-hero">
     <div class="gb-izq">
       <span class="gb-ceja">Graba tu propiedad</span>
@@ -1146,20 +1165,6 @@ body:has(.gb) { background: #f6f7fb; }
     </div>
   </section>
   <section class="gb-crew" id="equipos">
-    <div class="gb-crew-izq">
-      <span class="gb-ceja">Nuestros modelos</span>
-      <h2>Los rostros de nuestras grabaciones.</h2>
-      <p class="gb-crew-sub">Ellos recorren y presentan cada propiedad en video. Elige a uno para conocerlo y ver su grabación.</p>
-      <div class="gb-perfil" id="gb-perfil">
-        <i class="gb-pf-diag" aria-hidden="true"></i>
-        <span class="gb-pf-ceja">Nuestros modelos</span>
-        <span class="gb-pf-num" id="gb-pf-num"></span>
-        <h3 class="gb-pf-nom" id="gb-pf-nom"></h3>
-        <div class="gb-pf-foto" id="gb-pf-foto"></div>
-        <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#gb-player">Ver su grabación</a></div>
-        <div class="gb-tabs" id="gb-tabs" role="tablist" aria-label="Elige un modelo"></div>
-      </div>
-    </div>
     <div class="gb-crew-der">
       <span class="gb-ceja">Grabaciones</span>
       <h2>Lo que hemos grabado.</h2>
