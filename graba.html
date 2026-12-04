@@ -1116,6 +1116,9 @@ body:has(.gb) { background: #f6f7fb; }
 .gb-promo .gb-cta { padding: 9px 18px; font-size: 13px; }
 .gb-izq > .gb-cta { margin-top: 0; }
 @media (max-width: 900px) { .gb-dron { top: auto; width: 100%; } .gb-fila { width: 100%; } .gb-promo { min-height: 0; } .gb-promo .gb-cta { margin-top: 6px; } }
+
+.gb-hero h1 { font: 400 clamp(56px, 6vw, 108px)/.95 var(--display); letter-spacing: .01em; text-transform: uppercase; color: #161c35; margin: 0; }
+.gb-hero h1::after { content: ''; display: block; width: 86px; height: 4px; background: #ff8a3d; margin: clamp(22px, 2vw, 32px) 0 clamp(18px, 1.6vw, 26px); }
 </style>
 </head>
 <body>
@@ -1153,10 +1156,8 @@ body:has(.gb) { background: #f6f7fb; }
   </section>
   <section class="envoltura gb-hero">
     <div class="gb-izq">
-      <span class="gb-ceja">Graba tu propiedad</span>
       <h1>Tu propiedad,<br>desde el aire.</h1>
       <p class="gb-sub">Dron, 360° y video en Puyo y Pastaza.</p>
-      <a class="gb-cta wa-link" href="./#contacto" data-msg="Hola, quisiera grabar mi propiedad con ustedes.">Agenda tu grabación</a>
     </div>
     <figure class="gb-dron"><img src="assets/equipos/avata2-estela.png" alt="Dron DJI Avata 2" width="1552" height="593"><figcaption>DJI Avata 2</figcaption></figure>
     <div class="gb-fila">
