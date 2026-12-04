@@ -1172,6 +1172,19 @@ body:has(.gb) { background: #f6f7fb; }
 
 .gb-pf-ceja { left: 0; padding-left: clamp(16px, 1.6vw, 28px); font-size: clamp(16px, 1.4vw, 26px); }
 @media (max-width: 900px) { .gb-pf-ceja { left: 0; font-size: 14px; } }
+
+/* Ajustes celular */
+.gb { padding-top: 73px; }
+@media (max-width: 900px) {
+  .gb-perfil { padding-top: 92px; }
+  .gb-pf-ceja { top: 26px; }
+  .gb-pf-num { top: 30px; }
+  .gb-pf-nom { font-size: 40px; }
+  .gb-pf-foto { height: 320px; }
+  .gb-perfil.viendo .gb-pf-video, .gb-pf-video { left: 0; right: 0; top: 200px; bottom: 96px; height: auto; border-radius: 0; box-shadow: none; z-index: 9; }
+  .gb-perfil.viendo .gb-pf-foto { visibility: hidden; }
+  .gb-dron figcaption { top: -14%; right: 6%; }
+}
 </style>
 </head>
 <body>
