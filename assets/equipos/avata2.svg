@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#14171e"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c313c"/><stop offset=".55" stop-color="#1a1d24"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+<radialGradient id="l" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7f9cff"/><stop offset=".35" stop-color="#22305e"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+<radialGradient id="s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#161c35" stop-opacity=".35"/><stop offset="1" stop-color="#161c35" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="400" cy="500" rx="330" ry="34" fill="url(#s)"/>
+<g>
+<ellipse cx="170" cy="330" rx="150" ry="62" fill="url(#d)"/><ellipse cx="170" cy="318" rx="128" ry="44" fill="#0b0d12"/><ellipse cx="170" cy="318" rx="118" ry="38" fill="none" stroke="#3a404d" stroke-width="3"/>
+<path d="M60 316 h220" stroke="#2a2f3a" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="630" cy="330" rx="150" ry="62" fill="url(#d)"/><ellipse cx="630" cy="318" rx="128" ry="44" fill="#0b0d12"/><ellipse cx="630" cy="318" rx="118" ry="38" fill="none" stroke="#3a404d" stroke-width="3"/>
+<path d="M520 316 h220" stroke="#2a2f3a" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+<path d="M60 330 q110 70 220 0 v28 q-110 70 -220 0z" fill="#1c2028"/><path d="M520 330 q110 70 220 0 v28 q-110 70 -220 0z" fill="#1c2028"/>
+<path d="M270 250 q130 -60 260 0 l20 120 q-150 50 -300 0z" fill="url(#b)"/>
+<path d="M300 236 q100 -40 200 0 l-10 -40 q-90 -30 -180 0z" fill="#262a33"/>
+<rect x="330" y="292" width="140" height="96" rx="30" fill="#0f1116"/>
+<circle cx="400" cy="340" r="40" fill="#1c2029"/><circle cx="400" cy="340" r="30" fill="url(#l)"/><circle cx="390" cy="330" r="7" fill="#fff" opacity=".55"/>
+<rect x="283" y="378" width="234" height="16" rx="8" fill="#ff8a3d" opacity=".9"/>
+<path d="M300 400 l-26 70 M500 400 l26 70" stroke="#14171e" stroke-width="14" stroke-linecap="round"/>
+</g>
+</svg>
