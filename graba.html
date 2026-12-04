@@ -903,7 +903,40 @@ body:has(.gb) { background: #f6f7fb; }
 .gb h1 { font-size: clamp(30px, 3.2vw, 70px); }
 .gb-cols { justify-self: end; width: min(100%, 86%); margin-left: auto; }
 .gb-cols p { text-align: justify; }
-@media (max-width: 900px) { .gb-cols { width: 100%; } }
+@media (max-width: 900px) { .gb-cols { width: 100%; } .gb-cols p { text-align: left; } }
+</style>
+<style>
+/* Equipo (carrusel deslizable) + videos de grabaciones, sobre marino. */
+.gb-crew { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #161c35; color: #f6f7fb; }
+.gb-crew-izq, .gb-crew-der { position: relative; padding: clamp(56px, 6vw, 110px) clamp(16px, 4vw, 72px); min-width: 0; }
+.gb-crew-der { border-left: 1px solid rgba(246, 247, 251, .1); }
+.gb-crew h2 { margin: 10px 0 12px; font: 700 clamp(26px, 2.4vw, 50px)/1.08 var(--titulos); letter-spacing: -.03em; color: #f6f7fb; }
+.gb-crew-sub { margin: 0 0 30px; color: #b7bbca; font: 400 clamp(14px, .95vw, 18px)/1.5 var(--cuerpo); max-width: 30em; }
+.gb-carrusel { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-right: calc(-1 * clamp(16px, 4vw, 72px)); padding-right: clamp(16px, 4vw, 72px); cursor: none; user-select: none; -webkit-user-select: none; touch-action: pan-x pan-y; }
+.gb-carrusel::-webkit-scrollbar { display: none; }
+.gb-carrusel.arrastrando { scroll-snap-type: none; }
+.gb-persona { flex: 0 0 clamp(190px, 15vw, 290px); scroll-snap-align: start; aspect-ratio: 3 / 4.4; position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, #f6f7fb, #dfe2ec); display: flex; flex-direction: column; align-items: center; }
+.gb-persona img { position: absolute; inset: auto 0 0 0; width: 100%; height: 76%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); transition: filter .4s, transform .5s; pointer-events: none; }
+.gb-persona:hover img { filter: grayscale(0); transform: scale(1.03); }
+.gb-persona .rol { margin-top: 22px; font: 500 clamp(10.5px, .68vw, 13px) var(--cuerpo); color: #5b6277; text-align: center; padding: 0 10px; }
+.gb-persona .nom { margin-top: 4px; font: 600 clamp(16px, 1.1vw, 21px) var(--titulos); letter-spacing: -.01em; color: #161c35; text-align: center; padding: 0 10px; }
+.gb-persona .silueta { position: absolute; inset: auto 0 0 0; height: 74%; display: grid; place-items: end center; color: #c3c8d6; }
+.gb-persona .silueta svg { width: 78%; height: auto; }
+.gb-cursor { position: absolute; left: 0; top: 0; z-index: 5; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; display: grid; place-items: center; background: #ff8a3d; color: #161c35; font: 700 10px var(--titulos); letter-spacing: .14em; text-transform: uppercase; pointer-events: none; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s; }
+.gb-cursor.on { opacity: 1; transform: scale(1); }
+.gb-cursor.apretado { transform: scale(.85); }
+.gb-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.gb-video { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: rgba(246, 247, 251, .06); border: 1px solid rgba(246, 247, 251, .12); }
+.gb-video video, .gb-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; background: #0d1124; }
+.gb-video .vt { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; font: 600 12px var(--titulos); color: #f6f7fb; text-shadow: 0 1px 6px rgba(0,0,0,.6); pointer-events: none; }
+.gb-video.gb-pronto { display: grid; place-items: center; align-content: center; gap: 10px; color: #b7bbca; font: 500 12.5px var(--cuerpo); text-align: center; padding: 14px; }
+.gb-video.gb-pronto i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #ff8a3d; color: #161c35; }
+.gb-video.gb-pronto i svg { width: 18px; height: 18px; margin-left: 2px; }
+.gb-video a.ver { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; color: #f6f7fb; text-decoration: none; font: 600 13px var(--titulos); background: linear-gradient(160deg, #222a4d, #11162b); }
+.gb-pie { background: #161c35; margin: 0; padding: 0 0 50px; border-top: 1px solid rgba(246, 247, 251, .08); padding-top: 34px; }
+.gb-pie .nos-volver { color: #f6f7fb !important; margin-top: 0; }
+@media (hover: none) { .gb-carrusel { cursor: auto; } .gb-cursor { display: none; } }
+@media (max-width: 900px) { .gb-crew { grid-template-columns: minmax(0, 1fr); } .gb-crew-der { border-left: 0; border-top: 1px solid rgba(246, 247, 251, .1); } .gb-persona { flex-basis: 62%; } .gb-videos { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -936,8 +969,8 @@ body:has(.gb) { background: #f6f7fb; }
     </div>
     <figure class="gb-dron"><img src="assets/equipos/avata2-estela.png" alt="Dron DJI Avata 2" width="1552" height="593"><figcaption>DJI Avata 2</figcaption></figure>
     <div class="gb-fila">
-      <a class="gb-foto" href="#eq-insta"><img src="assets/equipos/insta360x4.png" alt="Cámara Insta360 X4"><span>Insta360 X4</span></a>
-      <a class="gb-foto oscura" href="#eq-osmo"><img src="assets/equipos/osmo7.svg" alt="Estabilizador DJI Osmo Mobile 7"><span>Osmo Mobile 7</span></a>
+      <a class="gb-foto" href="#equipos"><img src="assets/equipos/insta360x4.png" alt="Cámara Insta360 X4"><span>Insta360 X4</span></a>
+      <a class="gb-foto oscura" href="#equipos"><img src="assets/equipos/osmo7.svg" alt="Estabilizador DJI Osmo Mobile 7"><span>Osmo Mobile 7</span></a>
       <div class="gb-promo">
         <img src="assets/logo.png" alt="Beltrán Inmobiliaria">
         <h2>Recorrido virtual 360°</h2>
@@ -947,18 +980,21 @@ body:has(.gb) { background: #f6f7fb; }
       </div>
     </div>
   </section>
-  <section class="gb-eq" id="equipos">
-    <div class="envoltura">
-      <span class="gb-ceja">Nuestros equipos</span>
-      <h2>Tecnología para que tu propiedad se vea mejor.</h2>
-      <div class="gb-eq-grid">
-        <article class="gb-eq-it" id="eq-avata"><div class="gb-eq-img"><img src="assets/equipos/avata2-estela.png" alt="" loading="lazy"></div><span class="num">01</span><h3>DJI Avata 2</h3><p>Dron FPV compacto con hélices protegidas, ideal para volar dentro de la casa y salir al jardín en una sola toma.</p><ul><li>Video 4K a 60 fps</li><li>Tomas aéreas e interiores</li><li>Recorridos de una sola toma</li></ul></article>
-        <article class="gb-eq-it" id="eq-insta"><div class="gb-eq-img"><img src="assets/equipos/insta360x4.png" alt="" loading="lazy"></div><span class="num">02</span><h3>Insta360 X4</h3><p>Cámara 360° que graba todo a su alrededor. Con ella armamos recorridos virtuales que el comprador mueve con el dedo.</p><ul><li>Video 360° en 8K</li><li>Recorridos virtuales</li><li>Fotos de cada ambiente</li></ul></article>
-        <article class="gb-eq-it" id="eq-osmo"><div class="gb-eq-img oscura"><img src="assets/equipos/osmo7.svg" alt="" loading="lazy"></div><span class="num">03</span><h3>DJI Osmo Mobile 7</h3><p>Estabilizador de 3 ejes para celular. Nos da videos suaves y sin temblores para mostrar cada espacio con calma.</p><ul><li>Imagen estable y fluida</li><li>Videos para redes</li><li>Seguimiento al caminar</li></ul></article>
-      </div>
-      <div class="gb-pie"><a class="nos-volver" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>Volver al inicio</a></div>
+  <section class="gb-crew" id="equipos">
+    <div class="gb-crew-izq">
+      <span class="gb-ceja">Nuestro equipo</span>
+      <h2>Las personas detrás de cada toma.</h2>
+      <p class="gb-crew-sub">Camarógrafos, pilotos de dron y modelos que dan vida a cada propiedad.</p>
+      <div class="gb-carrusel" id="gb-carrusel" aria-label="Personas del equipo (desliza)"></div>
+      <span class="gb-cursor" id="gb-cursor" aria-hidden="true">Arrastra</span>
+    </div>
+    <div class="gb-crew-der">
+      <span class="gb-ceja">Grabaciones</span>
+      <h2>Lo que hemos grabado.</h2>
+      <div class="gb-videos" id="gb-videos"></div>
     </div>
   </section>
+  <div class="gb-pie"><a class="nos-volver" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>Volver al inicio</a></div>
 </main>
 
 <footer>
@@ -983,6 +1019,40 @@ body:has(.gb) { background: #f6f7fb; }
   const cab = $('cab'); cab.classList.add('solida', 'logo-ver');
   const hamb = $('hamb'); hamb.addEventListener('click', () => { const on = document.body.classList.toggle('menu'); hamb.setAttribute('aria-expanded', String(on)); hamb.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú'); });
   $('menu').addEventListener('click', (e) => { if (e.target.closest('a')) document.body.classList.remove('menu'); });
+})();
+</script>
+<script>
+(() => {
+  const CFG = window.BELTRAN || {};
+  const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SIL = '<svg viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="26" r="17" fill="currentColor"/><path d="M14 90c2-24 17-38 36-38s34 14 36 38z" fill="currentColor"/></svg>';
+  const gente = Array.isArray(CFG.equipoGrabacion) && CFG.equipoGrabacion.length ? CFG.equipoGrabacion
+    : [{ rol: 'Piloto de dron', nombre: 'Tu nombre aquí' }, { rol: 'Camarógrafo', nombre: 'Tu nombre aquí' }, { rol: 'Modelo', nombre: 'Tu nombre aquí' }, { rol: 'Edición de video', nombre: 'Tu nombre aquí' }, { rol: 'Modelo', nombre: 'Tu nombre aquí' }];
+  const car = document.getElementById('gb-carrusel');
+  car.innerHTML = gente.map((g) => `<article class="gb-persona"><span class="rol">${esc(g.rol)}</span><span class="nom">${esc(g.nombre)}</span>${g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" draggable="false">` : `<span class="silueta">${SIL}</span>`}</article>`).join('');
+  // Drag to scroll with the mouse, plus a papaya "Arrastra" cursor.
+  const cur = document.getElementById('gb-cursor'), caja = car.parentElement;
+  let x0 = 0, s0 = 0, abajo = false;
+  car.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') cur.classList.add('on'); });
+  car.addEventListener('pointerleave', () => { cur.classList.remove('on'); });
+  car.addEventListener('pointermove', (e) => {
+    const r = caja.getBoundingClientRect(); cur.style.left = (e.clientX - r.left) + 'px'; cur.style.top = (e.clientY - r.top) + 'px';
+    if (abajo) { car.scrollLeft = s0 - (e.clientX - x0); }
+  });
+  car.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; abajo = true; x0 = e.clientX; s0 = car.scrollLeft; car.classList.add('arrastrando'); cur.classList.add('apretado'); car.setPointerCapture(e.pointerId); });
+  const soltar = () => { abajo = false; car.classList.remove('arrastrando'); cur.classList.remove('apretado'); };
+  car.addEventListener('pointerup', soltar); car.addEventListener('pointercancel', soltar);
+  // Videos: .mp4 files play here; YouTube links embed; other links (Instagram, TikTok, Facebook) open in a new tab.
+  const vids = Array.isArray(CFG.videosGrabaciones) ? CFG.videosGrabaciones : [];
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>';
+  const yt = (u) => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
+  const caja2 = document.getElementById('gb-videos');
+  caja2.innerHTML = vids.length ? vids.map((v) => {
+    const u = String(v.url || ''), t = v.titulo ? `<span class="vt">${esc(v.titulo)}</span>` : '';
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) return `<div class="gb-video"><video src="${esc(u)}" controls playsinline preload="metadata"${v.portada ? ` poster="${esc(v.portada)}"` : ''}></video></div>`;
+    const id = yt(u); if (id) return `<div class="gb-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(v.titulo || 'Video')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    return `<div class="gb-video"><a class="ver" href="${esc(u)}" target="_blank" rel="noopener">${PLAY}<span>Ver video</span></a>${t}</div>`;
+  }).join('') : Array.from({ length: 6 }, () => `<div class="gb-video gb-pronto"><i>${PLAY}</i><span>Próximamente</span></div>`).join('');
 })();
 </script>
 </body>
