@@ -1144,6 +1144,13 @@ body:has(.gb) { background: #f6f7fb; }
   .gb-pf-video { animation: gbVid .6s cubic-bezier(.22, .8, .2, 1) both; }
 }
 @keyframes gbVid { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+
+/* La diagonal pasa por encima del video */
+.gb-pf-video { z-index: 4; }
+.gb-pf-diag { z-index: 5; }
+.gb-pf-foto { z-index: 6; }
+.gb-pf-nom, .gb-pf-ceja, .gb-pf-num { z-index: 7; }
+.gb-tabs { z-index: 8; }
 </style>
 </head>
 <body>
