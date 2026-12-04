@@ -1105,6 +1105,17 @@ body:has(.gb) { background: #f6f7fb; }
 
 .gb-crew-top, #modelos.gb-crew { padding: 0; border-bottom: 1px solid #e3e6ee; }
 @media (max-width: 900px) { .gb-pf-txt, .gb-pf-nom { top: auto; } }
+
+/* Hero minimalista */
+.gb-hero h1 { font-size: clamp(30px, 3vw, 58px); line-height: 1.04; margin-bottom: 14px; }
+.gb-sub { font-size: clamp(14px, .95vw, 17px); margin-bottom: 26px; }
+.gb-hero .gb-cta { padding: 12px 24px; font-size: clamp(13px, .85vw, 15px); }
+.gb-dron { top: 12%; width: min(54%, 1000px); }
+.gb-fila { width: clamp(520px, 34vw, 700px); gap: 12px; }
+.gb-promo h2 { font-size: clamp(16px, 1.2vw, 22px); margin: 10px 0 14px; }
+.gb-promo .gb-cta { padding: 9px 18px; font-size: 13px; }
+.gb-izq > .gb-cta { margin-top: 0; }
+@media (max-width: 900px) { .gb-dron { top: auto; width: 100%; } .gb-fila { width: 100%; } .gb-promo { min-height: 0; } .gb-promo .gb-cta { margin-top: 6px; } }
 </style>
 </head>
 <body>
@@ -1143,13 +1154,9 @@ body:has(.gb) { background: #f6f7fb; }
   <section class="envoltura gb-hero">
     <div class="gb-izq">
       <span class="gb-ceja">Graba tu propiedad</span>
-      <h1>Grabamos tu propiedad para una nueva forma de verla.</h1>
-      <p class="gb-sub">Tomas aéreas, video 360° y recorridos fluidos.<span>Grabamos en Puyo y en toda Pastaza.</span></p>
+      <h1>Tu propiedad,<br>desde el aire.</h1>
+      <p class="gb-sub">Dron, 360° y video en Puyo y Pastaza.</p>
       <a class="gb-cta wa-link" href="./#contacto" data-msg="Hola, quisiera grabar mi propiedad con ustedes.">Agenda tu grabación</a>
-    </div>
-    <div class="gb-cols">
-      <p>Con un dron FPV recorremos la casa por dentro y por fuera en una sola toma, como si el comprador volara por ella.</p>
-      <p>Así tu propiedad destaca en redes y en nuestra web, y llega a más compradores en menos tiempo.</p>
     </div>
     <figure class="gb-dron"><img src="assets/equipos/avata2-estela.png" alt="Dron DJI Avata 2" width="1552" height="593"><figcaption>DJI Avata 2</figcaption></figure>
     <div class="gb-fila">
@@ -1157,9 +1164,8 @@ body:has(.gb) { background: #f6f7fb; }
       <a class="gb-foto oscura" href="#equipos"><img src="assets/equipos/osmo7.png" alt="Estabilizador DJI Osmo Mobile 7"><span>Osmo Mobile 7</span></a>
       <div class="gb-promo">
         <img src="assets/logo.png" alt="Beltrán Inmobiliaria">
-        <h2>Recorrido virtual 360°</h2>
-        <p>Tus compradores visitan la propiedad desde el celular, sin moverse de casa.</p>
-        <a class="gb-cta wa-link" href="./#contacto" data-msg="Hola, quisiera un recorrido 360° de mi propiedad.">Quiero saber más</a>
+        <h2>Recorrido 360°</h2>
+        <a class="gb-cta wa-link" href="./#contacto" data-msg="Hola, quisiera un recorrido 360° de mi propiedad.">Saber más</a>
         <a class="gb-flecha" href="#equipos" aria-label="Ver nuestros equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </div>
