@@ -1151,6 +1151,15 @@ body:has(.gb) { background: #f6f7fb; }
 .gb-pf-foto { z-index: 6; }
 .gb-pf-nom, .gb-pf-ceja, .gb-pf-num, .gb-pf-txt { z-index: 7; }
 .gb-tabs { z-index: 8; }
+
+/* Video con la forma de la zona derecha (la diagonal le recorta el borde) */
+@media (min-width: 901px) {
+  .gb-perfil.viendo .gb-pf-video, .gb-pf-video { left: 36%; right: 0; top: 0; bottom: 0; border-radius: 0; box-shadow: none; }
+  .gb-pf-pant video { object-fit: cover; }
+  .gb-pf-cerrar { top: 18px; right: 18px; }
+  .gb-tabs, .gb-pf-num { transition: opacity .3s; }
+  .gb-perfil.viendo .gb-tabs, .gb-perfil.viendo .gb-pf-num { opacity: 0; pointer-events: none; }
+}
 </style>
 </head>
 <body>
