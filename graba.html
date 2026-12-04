@@ -811,6 +811,37 @@ body:has(.gb) footer { background: #161c35; color: #b7bbca; }
   .gb-eq-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+<style>
+/* Escala con pantallas grandes: textos con medida limitada, equipos más grandes. */
+.gb h1 { font-size: clamp(34px, 4.1vw, 92px); max-width: 11.5em; }
+.gb-ceja { font-size: clamp(12px, .72vw, 15px); }
+.gb-sub { font-size: clamp(15px, 1.05vw, 21px); max-width: 30em; }
+.gb-cta { font-size: clamp(15px, .95vw, 19px); padding: clamp(16px, 1.1vw, 22px) clamp(26px, 1.8vw, 36px); }
+.gb-cols { gap: clamp(28px, 3vw, 64px); }
+.gb-cols p { font-size: clamp(14.5px, .98vw, 19px); max-width: 26em; }
+.gb-dron { width: min(60%, 1500px); }
+.gb-dron figcaption { font-size: clamp(11px, .7vw, 14px); }
+.gb-fila { width: min(100%, clamp(760px, 52%, 1180px)); gap: clamp(14px, 1vw, 22px); }
+.gb-foto img { width: 86%; height: 88%; }
+.gb-foto span { font-size: clamp(11.5px, .75vw, 15px); padding: .5em 1em; }
+.gb-promo { padding: clamp(24px, 1.8vw, 36px) clamp(22px, 1.6vw, 34px); }
+.gb-promo img { height: clamp(26px, 1.7vw, 36px); }
+.gb-promo h2 { font-size: clamp(21px, 1.6vw, 34px); }
+.gb-promo p { font-size: clamp(12px, .85vw, 16px); }
+.gb-promo .gb-cta { font-size: clamp(14px, .9vw, 18px); }
+.gb-eq h2 { font-size: clamp(28px, 2.8vw, 60px); }
+.gb-eq-it { padding: 0 0 clamp(22px, 1.5vw, 32px); overflow: hidden; gap: 10px; }
+.gb-eq-it > :not(.gb-eq-img) { margin-left: clamp(22px, 1.5vw, 32px); margin-right: clamp(22px, 1.5vw, 32px); }
+.gb-eq-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(160deg, #e9ebf3, #cfd4e3); margin-bottom: 12px; }
+.gb-eq-img.oscura { background: linear-gradient(160deg, #222a4d, #161c35); }
+.gb-eq-img img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; transition: transform .5s; filter: drop-shadow(0 18px 24px rgba(22, 28, 53, .22)); }
+.gb-eq-it:hover .gb-eq-img img { transform: scale(1.05) translateY(-4px); }
+.gb-eq-it h3 { font-size: clamp(20px, 1.4vw, 28px); }
+.gb-eq-it p { font-size: clamp(14.5px, .95vw, 18px); }
+.gb-eq-it ul { font-size: clamp(13.5px, .9vw, 17px); align-content: start; }
+.gb-eq-it .num { font-size: clamp(12px, .75vw, 15px); }
+.gb-eq-it { grid-template-rows: auto auto auto auto 1fr; align-content: start; }
+</style>
 </head>
 <body>
 <header class="cab" id="cab">
@@ -858,9 +889,9 @@ body:has(.gb) footer { background: #161c35; color: #b7bbca; }
       <span class="gb-ceja">Nuestros equipos</span>
       <h2>Tecnología para que tu propiedad se vea mejor.</h2>
       <div class="gb-eq-grid">
-        <article class="gb-eq-it" id="eq-avata"><span class="num">01</span><h3>DJI Avata 2</h3><p>Dron FPV compacto con hélices protegidas, ideal para volar dentro de la casa y salir al jardín en una sola toma.</p><ul><li>Video 4K a 60 fps</li><li>Tomas aéreas e interiores</li><li>Recorridos de una sola toma</li></ul></article>
-        <article class="gb-eq-it" id="eq-insta"><span class="num">02</span><h3>Insta360 X4</h3><p>Cámara 360° que graba todo a su alrededor. Con ella armamos recorridos virtuales que el comprador mueve con el dedo.</p><ul><li>Video 360° en 8K</li><li>Recorridos virtuales</li><li>Fotos de cada ambiente</li></ul></article>
-        <article class="gb-eq-it" id="eq-osmo"><span class="num">03</span><h3>DJI Osmo Mobile 7</h3><p>Estabilizador de 3 ejes para celular. Nos da videos suaves y sin temblores para mostrar cada espacio con calma.</p><ul><li>Imagen estable y fluida</li><li>Videos para redes</li><li>Seguimiento al caminar</li></ul></article>
+        <article class="gb-eq-it" id="eq-avata"><div class="gb-eq-img"><img src="assets/equipos/avata2.png" alt="" loading="lazy"></div><span class="num">01</span><h3>DJI Avata 2</h3><p>Dron FPV compacto con hélices protegidas, ideal para volar dentro de la casa y salir al jardín en una sola toma.</p><ul><li>Video 4K a 60 fps</li><li>Tomas aéreas e interiores</li><li>Recorridos de una sola toma</li></ul></article>
+        <article class="gb-eq-it" id="eq-insta"><div class="gb-eq-img"><img src="assets/equipos/insta360x4.png" alt="" loading="lazy"></div><span class="num">02</span><h3>Insta360 X4</h3><p>Cámara 360° que graba todo a su alrededor. Con ella armamos recorridos virtuales que el comprador mueve con el dedo.</p><ul><li>Video 360° en 8K</li><li>Recorridos virtuales</li><li>Fotos de cada ambiente</li></ul></article>
+        <article class="gb-eq-it" id="eq-osmo"><div class="gb-eq-img oscura"><img src="assets/equipos/osmo7.svg" alt="" loading="lazy"></div><span class="num">03</span><h3>DJI Osmo Mobile 7</h3><p>Estabilizador de 3 ejes para celular. Nos da videos suaves y sin temblores para mostrar cada espacio con calma.</p><ul><li>Imagen estable y fluida</li><li>Videos para redes</li><li>Seguimiento al caminar</li></ul></article>
       </div>
       <div class="gb-pie"><a class="nos-volver" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>Volver al inicio</a></div>
     </div>
