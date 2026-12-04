@@ -1185,6 +1185,12 @@ body:has(.gb) { background: #f6f7fb; }
   .gb-perfil.viendo .gb-pf-foto { visibility: hidden; }
   .gb-dron figcaption { top: -14%; right: 6%; }
 }
+
+@media (max-width: 900px) {
+  .gb-pf-diag { display: none; }
+  .gb-pf-foto::before { content: ''; position: absolute; z-index: -1; left: 4%; right: 4%; top: -260px; bottom: 0; background: #eceef3; transform: skewX(-18deg); transform-origin: bottom; }
+  .gb-pf-foto .silueta, .gb-pf-foto img { position: relative; }
+}
 </style>
 </head>
 <body>
