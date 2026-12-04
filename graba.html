@@ -898,6 +898,13 @@ body:has(.gb) { background: #f6f7fb; }
 .gb-flecha { width: 48px; height: 32px; right: -64px; bottom: 18px; }
 @media (max-width: 900px) { .gb-fila { width: 100%; } .gb-flecha { right: 14px; bottom: 14px; } }
 </style>
+<style>
+/* Título más pequeño; párrafos más a la derecha y justificados. */
+.gb h1 { font-size: clamp(30px, 3.2vw, 70px); }
+.gb-cols { justify-self: end; width: min(100%, 86%); margin-left: auto; }
+.gb-cols p { text-align: justify; }
+@media (max-width: 900px) { .gb-cols { width: 100%; } }
+</style>
 </head>
 <body>
 <header class="cab" id="cab">
