@@ -1134,6 +1134,16 @@ body:has(.gb) { background: #f6f7fb; }
 @media (max-width: 900px) {
   .gb-pf-video { left: 16px; right: 16px; top: auto; bottom: 90px; height: 56vw; }
 }
+
+/* Al abrir el video, la diagonal y la foto se corren a la izquierda */
+.gb-pf-diag, .gb-pf-foto { transition: transform .6s cubic-bezier(.22, .8, .2, 1); }
+@media (min-width: 901px) {
+  .gb-perfil.viendo .gb-pf-diag { transform: translateX(-9vw) skewX(-22deg); }
+  .gb-perfil.viendo .gb-pf-foto { transform: translateX(-9vw); animation: none; }
+  .gb-perfil.viendo .gb-pf-video { left: 50%; }
+  .gb-pf-video { animation: gbVid .6s cubic-bezier(.22, .8, .2, 1) both; }
+}
+@keyframes gbVid { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
