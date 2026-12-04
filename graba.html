@@ -1160,6 +1160,12 @@ body:has(.gb) { background: #f6f7fb; }
   .gb-tabs, .gb-pf-num { transition: opacity .3s; }
   .gb-perfil.viendo .gb-tabs, .gb-perfil.viendo .gb-pf-num { opacity: 0; pointer-events: none; }
 }
+
+/* Al abrir el video, el nombre se achica para quedar en la zona blanca */
+@media (min-width: 901px) {
+  .gb-pf-nom { transition: font-size .6s cubic-bezier(.22, .8, .2, 1), max-width .6s; }
+  .gb-perfil.viendo .gb-pf-nom { font-size: clamp(24px, 2.3vw, 44px); max-width: 11%; animation: none; }
+}
 </style>
 </head>
 <body>
