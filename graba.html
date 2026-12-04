@@ -974,6 +974,41 @@ body:has(.gb) { background: #f6f7fb; }
 .gb-persona:focus-visible .txt { outline: 2px solid #f6f7fb; outline-offset: 3px; }
 @media (max-width: 900px) { .gb-persona { flex-basis: 64%; } .gb-banda { left: 30%; height: 230px; } }
 </style>
+<style>
+/* Modelos: ficha de perfil con pestañas inclinadas */
+.gb-perfil { position: relative; z-index: 1; background: #fff; height: clamp(380px, 29vw, 560px); overflow: hidden; color: #161c35; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .7); }
+.gb-pf-diag { position: absolute; left: 20%; width: 34%; top: -10%; bottom: -10%; background: #eceef3; transform: skewX(-22deg); }
+.gb-pf-num { position: absolute; right: 6%; top: 8%; font: 300 clamp(16px, 1.3vw, 24px) var(--cuerpo); color: #8a90a3; }
+.gb-pf-nom { position: absolute; z-index: 2; left: 7%; top: 13%; max-width: 40%; margin: 0; font: 700 clamp(30px, 3vw, 58px)/.98 var(--titulos); letter-spacing: -.04em; color: #161c35; overflow-wrap: anywhere; }
+.gb-pf-foto { position: absolute; z-index: 1; left: 21%; width: 38%; bottom: 0; height: 90%; display: grid; place-items: end center; }
+.gb-pf-foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); }
+.gb-pf-foto .silueta { width: 92%; color: #c9cdd9; display: grid; place-items: end center; height: 92%; }
+.gb-pf-foto .silueta svg { width: 100%; height: auto; }
+.gb-pf-txt { position: absolute; z-index: 2; left: 63%; right: 6%; top: 27%; }
+.gb-pf-txt h4 { margin: 0 0 12px; font: 700 clamp(15px, 1.1vw, 20px)/1.25 var(--titulos); color: #161c35; }
+.gb-pf-txt p { margin: 0 0 16px; font: 400 clamp(12px, .78vw, 14.5px)/1.75 var(--cuerpo); color: #5b6277; text-align: justify; }
+.gb-pf-ver { font: 500 clamp(11px, .72vw, 13px) var(--cuerpo); color: #7d8aa8; text-decoration: none; }
+.gb-pf-ver:hover { color: #ff8a3d; }
+.gb-perfil.cambia .gb-pf-foto, .gb-perfil.cambia .gb-pf-txt, .gb-perfil.cambia .gb-pf-nom { animation: gbPf .45s ease both; }
+@keyframes gbPf { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.gb-tabs { position: relative; z-index: 2; display: flex; margin: -22px 0 0 24%; overflow-x: auto; scrollbar-width: none; padding: 0 12px 2px; }
+.gb-tabs::-webkit-scrollbar { display: none; }
+.gb-tabs button { flex: 1 0 clamp(96px, 7.5vw, 150px); height: clamp(38px, 2.6vw, 48px); border: 0; margin: 0 -1px 0 0; padding: 0 14px; background: #4d5c85; color: #f6f7fb; transform: skewX(-20deg); cursor: pointer; font: 500 clamp(10px, .7vw, 12.5px) var(--cuerpo); letter-spacing: .1em; text-transform: uppercase; transition: background .25s; }
+.gb-tabs button:nth-child(even) { background: #3f4c72; }
+.gb-tabs button > span { display: block; transform: skewX(20deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb-tabs button:hover { background: #2b3557; }
+.gb-tabs button[aria-selected="true"] { background: #0b0f20; box-shadow: inset 0 -3px 0 #ff8a3d; }
+.gb-tabs button:focus-visible { outline: 2px solid #f6f7fb; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .gb-perfil { height: auto; display: grid; grid-template-columns: 1fr; padding: 28px 22px 46px; }
+  .gb-pf-diag { left: 30%; width: 50%; bottom: 40%; }
+  .gb-pf-nom, .gb-pf-foto, .gb-pf-txt { position: relative; left: auto; right: auto; top: auto; bottom: auto; max-width: none; width: auto; }
+  .gb-pf-nom { font-size: 38px; margin-bottom: 8px; }
+  .gb-pf-foto { height: 300px; }
+  .gb-pf-txt { margin-top: 22px; }
+  .gb-tabs { margin: -20px -6px 0 8%; }
+}
+</style>
 </head>
 <body>
 <header class="cab" id="cab">
@@ -1020,15 +1055,20 @@ body:has(.gb) { background: #f6f7fb; }
     <div class="gb-crew-izq">
       <span class="gb-ceja">Nuestros modelos</span>
       <h2>Los rostros de nuestras grabaciones.</h2>
-      <p class="gb-crew-sub">Ellos recorren y presentan cada propiedad en video. Toca a uno para ver su grabación.</p>
-      <div class="gb-banda" aria-hidden="true"></div>
-      <div class="gb-carrusel" id="gb-carrusel" aria-label="Modelos (desliza)"></div>
-      <span class="gb-cursor" id="gb-cursor" aria-hidden="true">Arrastra</span>
+      <p class="gb-crew-sub">Ellos recorren y presentan cada propiedad en video. Elige a uno para conocerlo y ver su grabación.</p>
+      <div class="gb-perfil" id="gb-perfil">
+        <i class="gb-pf-diag" aria-hidden="true"></i>
+        <span class="gb-pf-num" id="gb-pf-num"></span>
+        <h3 class="gb-pf-nom" id="gb-pf-nom"></h3>
+        <div class="gb-pf-foto" id="gb-pf-foto"></div>
+        <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#gb-player">Ver su grabación</a></div>
+      </div>
+      <div class="gb-tabs" id="gb-tabs" role="tablist" aria-label="Elige un modelo"></div>
     </div>
     <div class="gb-crew-der">
       <span class="gb-ceja">Grabaciones</span>
       <h2>Lo que hemos grabado.</h2>
-      <p class="gb-crew-sub" id="gb-vtit">Toca a un modelo para ver su video.</p>
+      <p class="gb-crew-sub" id="gb-vtit">Elige un modelo para ver su video.</p>
       <div class="gb-player" id="gb-player"></div>
     </div>
   </section>
@@ -1062,43 +1102,43 @@ body:has(.gb) { background: #f6f7fb; }
 <script>
 (() => {
   const CFG = window.BELTRAN || {};
+  const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SIL = '<svg viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="26" r="17" fill="currentColor"/><path d="M14 90c2-24 17-38 36-38s34 14 36 38z" fill="currentColor"/></svg>';
-  const gente = Array.isArray(CFG.equipoGrabacion) && CFG.equipoGrabacion.length ? CFG.equipoGrabacion
-    : Array.from({ length: 5 }, () => ({ rol: 'Modelo', nombre: 'Tu nombre aquí' }));
-  const car = document.getElementById('gb-carrusel');
-  car.innerHTML = gente.map((g) => `<article class="gb-persona"><div class="ph"><i class="panel"></i>${g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.nombre)}" loading="lazy" draggable="false">` : `<span class="silueta">${SIL}</span>`}</div><div class="txt"><p class="frase">${esc(g.frase || 'Recorro cada propiedad para que la conozcas como si estuvieras ahí.')}</p><span class="nom">${esc(g.nombre)}</span><span class="rol">${esc(g.rol)}</span><span class="fl" aria-hidden="true">→</span></div></article>`).join('');
-  // Drag to scroll with the mouse, plus a papaya "Arrastra" cursor.
-  const cur = document.getElementById('gb-cursor'), caja = car.parentElement;
-  let x0 = 0, s0 = 0, abajo = false;
-  car.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') cur.classList.add('on'); });
-  car.addEventListener('pointerleave', () => { cur.classList.remove('on'); });
-  car.addEventListener('pointermove', (e) => {
-    const r = caja.getBoundingClientRect(); cur.style.left = (e.clientX - r.left) + 'px'; cur.style.top = (e.clientY - r.top) + 'px';
-    if (abajo) { car.scrollLeft = s0 - (e.clientX - x0); }
-  });
-  car.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; abajo = true; x0 = e.clientX; s0 = car.scrollLeft; car.classList.add('arrastrando'); cur.classList.add('apretado'); car.setPointerCapture(e.pointerId); });
-  const soltar = () => { abajo = false; car.classList.remove('arrastrando'); cur.classList.remove('apretado'); };
-  car.addEventListener('pointerup', soltar); car.addEventListener('pointercancel', soltar);
-  // One big player on the right; clicking a person (not dragging) plays that person's video.
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>';
+  const reales = Array.isArray(CFG.equipoGrabacion) && CFG.equipoGrabacion.length;
+  const gente = reales ? CFG.equipoGrabacion : Array.from({ length: 4 }, () => ({ rol: 'Modelo', nombre: 'Tu nombre aquí' }));
+  const pend = (g) => !g.nombre || /^Tu nombre/.test(g.nombre);
+  const perfil = $('gb-perfil'), tabs = $('gb-tabs'), player = $('gb-player'), vtit = $('gb-vtit');
+  tabs.innerHTML = gente.map((g, i) => `<button type="button" role="tab" aria-selected="false"><span>${pend(g) ? 'Modelo ' + (i + 1) : esc(String(g.nombre).split(' ')[0])}</span></button>`).join('');
   const yt = (u) => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
-  const player = document.getElementById('gb-player'), vtit = document.getElementById('gb-vtit');
-  const pintar = (g, auto) => {
-    const u = String((g && g.video) || '');
-    if (!u) { player.innerHTML = `<div class="gb-pronto"><i>${PLAY}</i><span>${g ? (/^Tu nombre/.test(g.nombre) ? 'Pronto subiremos aquí los videos de nuestros modelos.' : 'Pronto subiremos el video de ' + esc(g.nombre) + '.') : 'Próximamente'}</span></div>`; }
-    else if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) { player.innerHTML = `<video src="${esc(u)}" controls playsinline preload="metadata"${g.portada ? ` poster="${esc(g.portada)}"` : ''}${auto ? ' autoplay' : ''}></video>`; }
-    else if (yt(u)) { player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt(u)}?rel=0${auto ? '&autoplay=1' : ''}" title="${esc(g.titulo || g.nombre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
-    else { player.innerHTML = `<a class="gb-pronto" href="${esc(u)}" target="_blank" rel="noopener"><i>${PLAY}</i><span>Ver la grabación de ${esc(g.nombre)}</span></a>`; }
-    if (g) vtit.textContent = (g.titulo ? g.titulo + ' · ' : '') + (g.nombre && !/^Tu nombre/.test(g.nombre) ? g.nombre : '');
-    if (!vtit.textContent) vtit.textContent = 'Toca a un modelo para ver su video.';
+  const video = (g, auto) => {
+    const u = String(g.video || '');
+    if (!u) player.innerHTML = `<div class="gb-pronto"><i>${PLAY}</i><span>${pend(g) ? 'Pronto subiremos aquí los videos de nuestros modelos.' : 'Pronto subiremos el video de ' + esc(g.nombre) + '.'}</span></div>`;
+    else if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) player.innerHTML = `<video src="${esc(u)}" controls playsinline preload="metadata"${g.portada ? ` poster="${esc(g.portada)}"` : ''}${auto ? ' autoplay' : ''}></video>`;
+    else if (yt(u)) player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt(u)}?rel=0${auto ? '&autoplay=1' : ''}" title="${esc(g.titulo || g.nombre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    else player.innerHTML = `<a class="gb-pronto" href="${esc(u)}" target="_blank" rel="noopener"><i>${PLAY}</i><span>Ver la grabación de ${esc(g.nombre)}</span></a>`;
+    vtit.textContent = [g.titulo, pend(g) ? '' : g.nombre].filter(Boolean).join(' · ') || 'Elige un modelo para ver su video.';
   };
-  const cards = [...car.children];
-  const elegir = (k, auto) => { cards.forEach((c, i) => c.classList.toggle('activa', i === k)); pintar(gente[k], auto); };
-  let movido = 0, pulsada = null;
-  car.addEventListener('pointerdown', (e) => { movido = e.clientX; pulsada = e.target.closest('.gb-persona'); }, true);
-  car.addEventListener('click', (e) => { const c = pulsada || e.target.closest('.gb-persona'); pulsada = null; if (!c || Math.abs(e.clientX - movido) > 6) return; elegir(cards.indexOf(c), true); if (matchMedia('(max-width: 900px)').matches) player.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-  cards.forEach((c) => { c.tabIndex = 0; c.setAttribute('role', 'button'); c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(cards.indexOf(c), true); } }); });
+  const elegir = (k, auto) => {
+    const g = gente[k];
+    [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === k)));
+    const partes = String(g.nombre || '').trim().split(/\s+/);
+    $('gb-pf-nom').innerHTML = partes.length > 1 ? esc(partes[0]) + '<br>' + esc(partes.slice(1).join(' ')) : esc(partes[0]);
+    $('gb-pf-num').textContent = String(k + 1).padStart(2, '0');
+    $('gb-pf-foto').innerHTML = g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.nombre)}">` : `<span class="silueta">${SIL}</span>`;
+    $('gb-pf-rol').textContent = g.rol || 'Modelo';
+    $('gb-pf-frase').textContent = g.frase || 'Recorro cada propiedad para que la conozcas como si estuvieras ahí: los espacios, la luz y cada detalle que hace especial a tu futuro hogar.';
+    perfil.classList.remove('cambia'); void perfil.offsetWidth; perfil.classList.add('cambia');
+    video(g, auto);
+  };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...tabs.children].indexOf(b), true); });
+  tabs.addEventListener('keydown', (e) => {
+    const n = gente.length, k = [...tabs.children].indexOf(document.activeElement);
+    if (k < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const j = (k + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; tabs.children[j].focus(); elegir(j, false);
+  });
+  $('gb-pf-ver').addEventListener('click', (e) => { if (matchMedia('(max-width: 900px)').matches) return; e.preventDefault(); player.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   const primero = gente.findIndex((g) => g.video); elegir(primero >= 0 ? primero : 0, false);
 })();
 </script>
