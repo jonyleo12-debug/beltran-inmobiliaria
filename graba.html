@@ -1119,6 +1119,21 @@ body:has(.gb) { background: #f6f7fb; }
 
 .gb-hero h1 { font: 400 clamp(56px, 6vw, 108px)/.95 var(--display); letter-spacing: .01em; text-transform: uppercase; color: #161c35; margin: 0; }
 .gb-hero h1::after { content: ''; display: block; width: 86px; height: 4px; background: #ff8a3d; margin: clamp(22px, 2vw, 32px) 0 clamp(18px, 1.6vw, 26px); }
+
+/* Video dentro de la ficha */
+.gb-pf-video { position: absolute; z-index: 4; left: 58%; right: clamp(16px, 8vw, 160px); top: 14%; bottom: calc(clamp(18px, 1.6vw, 30px) + clamp(38px, 2.6vw, 48px) + 18px); background: #0d1124; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(22, 28, 53, .55); animation: gbPf .35s ease both; }
+.gb-pf-video[hidden] { display: none; }
+.gb-pf-pant { position: absolute; inset: 0; }
+.gb-pf-pant video, .gb-pf-pant iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+.gb-pf-pant .gb-pronto { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; color: #b7bbca; text-decoration: none; font: 500 14px var(--cuerpo); text-align: center; padding: 20px; }
+.gb-pf-pant .gb-pronto i { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #ff8a3d; color: #161c35; box-shadow: 0 0 0 10px rgba(255, 138, 61, .15); }
+.gb-pf-pant .gb-pronto i svg { width: 22px; height: 22px; margin-left: 3px; }
+.gb-pf-cerrar { position: absolute; z-index: 2; top: 10px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(246, 247, 251, .9); color: #161c35; font: 400 22px/1 var(--cuerpo); cursor: pointer; }
+.gb-pf-cerrar:hover { background: #ff8a3d; }
+.gb-perfil.viendo .gb-pf-txt { visibility: hidden; }
+@media (max-width: 900px) {
+  .gb-pf-video { left: 16px; right: 16px; top: auto; bottom: 90px; height: 56vw; }
+}
 </style>
 </head>
 <body>
@@ -1150,6 +1165,7 @@ body:has(.gb) { background: #f6f7fb; }
         <h3 class="gb-pf-nom" id="gb-pf-nom"></h3>
         <div class="gb-pf-foto" id="gb-pf-foto"></div>
         <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#gb-player">Ver su grabación</a></div>
+        <div class="gb-pf-video" id="gb-pf-video" hidden><button type="button" class="gb-pf-cerrar" id="gb-pf-cerrar" aria-label="Cerrar video">×</button><div class="gb-pf-pant" id="gb-pf-pant"></div></div>
         <div class="gb-tabs" id="gb-tabs" role="tablist" aria-label="Elige un modelo"></div>
       </div>
     </div>
@@ -1219,14 +1235,15 @@ body:has(.gb) { background: #f6f7fb; }
   const perfil = $('gb-perfil'), tabs = $('gb-tabs'), player = $('gb-player'), vtit = $('gb-vtit');
   tabs.innerHTML = gente.map((g, i) => `<button type="button" role="tab" aria-selected="false"><span>${pend(g) ? 'Modelo ' + (i + 1) : esc(String(g.nombre).split(' ')[0])}</span></button>`).join('');
   const yt = (u) => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : ''; };
-  const video = (g, auto) => {
+  const video = (g, auto, player = $('gb-player'), conTitulo = true) => {
     const u = String(g.video || '');
     if (!u) player.innerHTML = `<div class="gb-pronto"><i>${PLAY}</i><span>${pend(g) ? 'Pronto subiremos aquí los videos de nuestros modelos.' : 'Pronto subiremos el video de ' + esc(g.nombre) + '.'}</span></div>`;
     else if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) player.innerHTML = `<video src="${esc(u)}" controls playsinline preload="metadata"${g.portada ? ` poster="${esc(g.portada)}"` : ''}${auto ? ' autoplay' : ''}></video>`;
     else if (yt(u)) player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt(u)}?rel=0${auto ? '&autoplay=1' : ''}" title="${esc(g.titulo || g.nombre)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     else player.innerHTML = `<a class="gb-pronto" href="${esc(u)}" target="_blank" rel="noopener"><i>${PLAY}</i><span>Ver la grabación de ${esc(g.nombre)}</span></a>`;
-    vtit.textContent = [g.titulo, pend(g) ? '' : g.nombre].filter(Boolean).join(' · ') || 'Elige un modelo para ver su video.';
+    if (conTitulo) vtit.textContent = [g.titulo, pend(g) ? '' : g.nombre].filter(Boolean).join(' · ') || 'Elige un modelo para ver su video.';
   };
+  function cerrarPf() { const v = $('gb-pf-video'); if (!v) return; v.hidden = true; $('gb-pf-pant').innerHTML = ''; perfil.classList.remove('viendo'); }
   const elegir = (k, auto) => {
     const g = gente[k];
     [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === k)));
@@ -1237,15 +1254,22 @@ body:has(.gb) { background: #f6f7fb; }
     $('gb-pf-rol').textContent = g.rol || 'Modelo';
     $('gb-pf-frase').textContent = g.frase || 'Recorro cada propiedad para que la conozcas como si estuvieras ahí: los espacios, la luz y cada detalle que hace especial a tu futuro hogar.';
     perfil.classList.remove('cambia'); void perfil.offsetWidth; perfil.classList.add('cambia');
+    cerrarPf();
     video(g, auto);
   };
-  tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...tabs.children].indexOf(b), true); });
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...tabs.children].indexOf(b), false); });
   tabs.addEventListener('keydown', (e) => {
     const n = gente.length, k = [...tabs.children].indexOf(document.activeElement);
     if (k < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
     const j = (k + (e.key === 'ArrowRight' ? 1 : n - 1)) % n; tabs.children[j].focus(); elegir(j, false);
   });
-  $('gb-pf-ver').addEventListener('click', (e) => { if (matchMedia('(max-width: 900px)').matches) return; e.preventDefault(); player.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  $('gb-pf-ver').addEventListener('click', (e) => {
+    e.preventDefault();
+    const k = [...tabs.children].findIndex((b) => b.getAttribute('aria-selected') === 'true');
+    video(gente[Math.max(0, k)], true, $('gb-pf-pant'), false);
+    $('gb-pf-video').hidden = false; perfil.classList.add('viendo');
+  });
+  $('gb-pf-cerrar').addEventListener('click', cerrarPf);
   const primero = gente.findIndex((g) => g.video); elegir(primero >= 0 ? primero : 0, false);
 })();
 </script>
