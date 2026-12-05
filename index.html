@@ -1196,7 +1196,15 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   function recFov(base, el) { const r = el && el.clientWidth ? el.clientWidth / el.clientHeight : innerWidth / innerHeight; if (r >= 1) return base; const g = Math.PI / 180; return Math.round(2 * Math.atan(Math.tan(base * g / 2) * Math.max(r, .35)) / g); }
   // Shapes placed in the app (circle, square, Beltrán logo covering the tripod).
   function figHtml(f) { const s = Math.max(10, Math.min(1200, Number(f.s) || 120)), c = /^#[0-9a-f]{6}$/i.test(f.c || '') ? f.c : '#161c35';
-    return `<i class="rec-fig-f ${f.t === 'cuadrado' ? 'cuad' : 'redo'}" style="width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;background:${c}">${f.t === 'logo' ? '<img src="assets/logo-tripode.png" alt="">' : ''}</i>`; }
+    return `<i class="rec-fig-f ${f.t === 'cuadrado' ? 'cuad' : 'redo'}" data-p="${Number(f.p) || 0}" data-y="${Number(f.y) || 0}" style="width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;background:${c}">${f.t === 'logo' ? '<img src="assets/logo-tripode.png" alt="">' : ''}</i>`; }
+  // Figures grow and shrink exactly like the photo when zooming (Pannellum's own scale lags behind, uncovering the tripod).
+  function figEscala(visor, cont) {
+    const yo = {}; cont.figLoop = yo; const g = Math.PI / 180, paso = () => { if (!cont.isConnected || cont.figLoop !== yo) return; try {
+      const hf = visor.getHfov(), vp = visor.getPitch() * g, vy = visor.getYaw(), W = cont.clientWidth || 1000, base = (W / 1000) * Math.tan(50 * g) / Math.tan(hf * g / 2);
+      cont.querySelectorAll('.rec-fig-f').forEach((el) => { const p = Number(el.dataset.p) * g, dy = (Number(el.dataset.y) - vy) * g; const h = Math.sin(p) * Math.sin(vp) + Math.cos(p) * Math.cos(vp) * Math.cos(dy); el.style.transform = 'scale(' + (base / Math.max(h, .25)).toFixed(4) + ')'; });
+    } catch (e) {} requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
   async function verRecorrido(p) {
     const lista = (p.recorrido || []).filter((e) => e && e.url && e.id); if (!lista.length) return;
     const capa = document.createElement('div'); capa.className = 'rec-capa';
@@ -1216,10 +1224,11 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     if (!capa.isConnected) return;
     const scenes = {};
     lista.forEach((e) => { scenes[e.id] = { type: 'equirectangular', panorama: e.url, title: '', hfov: recFov(100, $('rec-pano')), minHfov: 30, maxHfov: recFov(120, $('rec-pano')), yaw: 0, pitch: 0,
-      hotSpots: (e.figuras || []).map((f, k) => ({ id: e.id + '-f' + k, pitch: Number(f.p) || 0, yaw: Number(f.y) || 0, cssClass: 'rec-fig', scale: true, createTooltipFunc: (div) => { div.innerHTML = figHtml(f); } })).concat((e.flechas || []).map((f, k) => { const dest = lista.find((q) => q.id === f.a); if (!dest) return null;
+      hotSpots: (e.figuras || []).map((f, k) => ({ id: e.id + '-f' + k, pitch: Number(f.p) || 0, yaw: Number(f.y) || 0, cssClass: 'rec-fig', createTooltipFunc: (div) => { div.innerHTML = figHtml(f); } })).concat((e.flechas || []).map((f, k) => { const dest = lista.find((q) => q.id === f.a); if (!dest) return null;
         return { id: e.id + '-' + k, pitch: Number(f.p) || 0, yaw: Number(f.y) || 0, cssClass: 'rec-hs', createTooltipFunc: (div, nom) => { div.innerHTML = ICO_FLECHA + `<span>${esc(nom)}</span>`; }, createTooltipArgs: nombre(dest),
           clickHandlerFunc: () => visor.loadScene(dest.id) }; }).filter(Boolean)) }; });
     visor = P.viewer('rec-pano', { default: { firstScene: lista[0].id, sceneFadeDuration: 1100, autoLoad: true, showZoomCtrl: false, compass: false, strings: { loadingLabel: 'Cargando…' } }, scenes });
+    figEscala(visor, capa.querySelector('#rec-pano'));
     visor.on('scenechange', marcar); marcar(lista[0].id);
     // With a mouse, the room strip stays hidden until the pointer moves to the bottom edge.
     if (tira && matchMedia('(hover: hover) and (pointer: fine)').matches) {
