@@ -1201,7 +1201,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     let P; try { P = await cargarPannellum(); } catch (er) { capa.querySelector('#rec-pano').innerHTML = `<p class="rec-err">${esc(er.message)}</p>`; return; }
     if (!capa.isConnected) return;
     const scenes = {};
-    lista.forEach((e) => { scenes[e.id] = { type: 'equirectangular', panorama: e.url, title: '', hfov: 105, yaw: 0, pitch: 0,
+    lista.forEach((e) => { scenes[e.id] = { type: 'equirectangular', panorama: e.url, title: '', hfov: 120, minHfov: 50, maxHfov: 120, yaw: 0, pitch: 0,
       hotSpots: (e.flechas || []).map((f, k) => { const dest = lista.find((q) => q.id === f.a); if (!dest) return null;
         return { id: e.id + '-' + k, pitch: Number(f.p) || 0, yaw: Number(f.y) || 0, cssClass: 'rec-hs', createTooltipFunc: (div, nom) => { div.innerHTML = ICO_FLECHA + `<span>${esc(nom)}</span>`; }, createTooltipArgs: nombre(dest),
           clickHandlerFunc: () => visor.loadScene(dest.id) }; }).filter(Boolean) }; });
