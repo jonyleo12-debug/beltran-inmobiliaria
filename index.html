@@ -745,6 +745,28 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .dest-puntos i.act, .sp-tabs button::after { background: var(--papaya); }
 .sp-tabs button[aria-pressed="true"] { color: var(--papaya); }
 .cab nav a.enl::after { background: var(--papaya); }
+
+/* Recorrido 3D button + fullscreen viewer */
+.btn-rec { background: #161c35; color: #fff; border: 1px solid #161c35; }
+.btn-rec:hover { background: #252e4c; }
+.btn-rec svg { width: 20px; height: 20px; }
+.btn-rec.sin, .btn-rec:disabled { background: #c9ccd3; border-color: #c9ccd3; color: #fff; cursor: not-allowed; box-shadow: none; }
+.ficha .caja-contacto .btn-rec { color: #fff; }
+.rec-capa { position: fixed; inset: 0; z-index: 3000; background: #0b1024; display: flex; flex-direction: column; }
+.rec-capa #rec-pano { flex: 1; min-height: 0; }
+.rec-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 14px 56px; background: linear-gradient(rgba(11,16,36,.75), transparent); pointer-events: none; }
+.rec-nom { color: #fff; font-weight: 600; font-size: 16px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.rec-x { pointer-events: auto; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #161c35; font-size: 26px; line-height: 1; cursor: pointer; }
+.rec-tira { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #0b1024; }
+.rec-tira button { flex: 0 0 auto; display: grid; gap: 5px; justify-items: start; border: 2px solid transparent; border-radius: 10px; background: none; padding: 0; cursor: pointer; color: rgba(255,255,255,.75); font-size: 12px; }
+.rec-tira img, .rec-tira i { width: 112px; height: 56px; object-fit: cover; border-radius: 8px; display: block; background: #252e4c; }
+.rec-tira span { padding: 0 2px 4px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-tira button.act { border-color: #ff8a3d; color: #fff; }
+.rec-err { color: #fff; text-align: center; margin-top: 40vh; }
+.rec-hs { width: 0; height: 0; }
+.rec-hs > svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 9px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.88); color: #161c35; box-shadow: 0 4px 14px rgba(0,0,0,.4); transition: transform .2s; cursor: pointer; }
+.rec-hs:hover > svg { transform: scale(1.12); }
+.rec-hs > span { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); white-space: nowrap; font: 600 12px/1 sans-serif; background: rgba(18,23,43,.82); color: #fff; padding: 5px 8px; border-radius: 6px; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -1148,6 +1170,44 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     });
     if (con.length) mapa.fitBounds(L.latLngBounds(con.map((p) => [p.lat, p.lng])).pad(.25), { maxZoom: 16 });
   }
+  // Recorrido 3D: 360° photos uploaded in the app, linked by arrows (Pannellum, loaded on first use).
+  const ICO_REC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 4.5 6.5 7.6v6.3l5.5 3.2 5.5-3.2V7.6z M6.5 7.6 12 10.8l5.5-3.2 M12 10.8v6.3"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M19.6 10.3c1.5.9 2.2 1.9 1.9 2.9-.6 2.2-5 3.9-10 3.9M4.4 10.3c-1.5.9-2.2 1.9-1.9 2.9.3 1.2 1.8 2.2 4.1 2.9"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9.6 15.4 2 1.7-1.9 1.8"/></svg>', ICO_FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 19V6M6 11.5 12 5.5l6 6"/></svg>';
+  let pannP = null;
+  function cargarPannellum() {
+    if (window.pannellum) return Promise.resolve(window.pannellum);
+    if (pannP) return pannP;
+    pannP = new Promise((ok, mal) => {
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css'; document.head.appendChild(css);
+      const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js';
+      sc.onload = () => ok(window.pannellum); sc.onerror = () => { pannP = null; mal(new Error('No se pudo cargar el visor.')); }; document.head.appendChild(sc);
+    });
+    return pannP;
+  }
+  async function verRecorrido(p) {
+    const lista = (p.recorrido || []).filter((e) => e && e.url && e.id); if (!lista.length) return;
+    const capa = document.createElement('div'); capa.className = 'rec-capa';
+    capa.innerHTML = `<div class="rec-top"><span class="rec-nom"></span><button class="rec-x" type="button" aria-label="Cerrar recorrido">×</button></div><div id="rec-pano"></div>${lista.length > 1 ? '<div class="rec-tira"></div>' : ''}`;
+    document.body.appendChild(capa);
+    let visor = null;
+    const quitar = () => { try { visor && visor.destroy(); } catch (_) {} capa.remove(); document.removeEventListener('keydown', tecla, true); };
+    const tecla = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); ev.preventDefault(); quitar(); } };
+    document.addEventListener('keydown', tecla, true); capa.querySelector('.rec-x').onclick = quitar;
+    const nombre = (e) => e.nombre || 'Ambiente ' + (lista.indexOf(e) + 1);
+    const marcar = (id) => { const e = lista.find((q) => q.id === id); capa.querySelector('.rec-nom').textContent = e ? nombre(e) : '';
+      capa.querySelectorAll('.rec-tira button').forEach((b) => b.classList.toggle('act', b.dataset.id === id)); };
+    const tira = capa.querySelector('.rec-tira');
+    if (tira) lista.forEach((e) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = e.id;
+      b.innerHTML = `${e.mini ? `<img src="${esc(e.mini)}" alt="">` : '<i></i>'}<span>${esc(nombre(e))}</span>`; b.onclick = () => visor && visor.loadScene(e.id); tira.appendChild(b); });
+    let P; try { P = await cargarPannellum(); } catch (er) { capa.querySelector('#rec-pano').innerHTML = `<p class="rec-err">${esc(er.message)}</p>`; return; }
+    if (!capa.isConnected) return;
+    const scenes = {};
+    lista.forEach((e) => { scenes[e.id] = { type: 'equirectangular', panorama: e.url, title: '', hfov: 105, yaw: 0, pitch: 0,
+      hotSpots: (e.flechas || []).map((f, k) => { const dest = lista.find((q) => q.id === f.a); if (!dest) return null;
+        return { id: e.id + '-' + k, pitch: Number(f.p) || 0, yaw: Number(f.y) || 0, cssClass: 'rec-hs', createTooltipFunc: (div, nom) => { div.innerHTML = ICO_FLECHA + `<span>${esc(nom)}</span>`; }, createTooltipArgs: nombre(dest),
+          clickHandlerFunc: () => visor.loadScene(dest.id) }; }).filter(Boolean) }; });
+    visor = P.viewer('rec-pano', { default: { firstScene: lista[0].id, sceneFadeDuration: 700, autoLoad: true, showZoomCtrl: false, compass: false, strings: { loadingLabel: 'Cargando…' } }, scenes });
+    visor.on('scenechange', marcar); marcar(lista[0].id);
+  }
   // Detail view (#p/<id>): gallery, data, description, services, map and WhatsApp.
   let mapaFicha = null, teclaGal = null;
   function abrir(p) {
@@ -1167,8 +1227,8 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
         ${p.lat != null ? '<h4>Ubicación</h4><div id="mapa-ficha"></div>' : ''}
       </div><div class="lateral">
         <div class="caja-contacto"><b>¿Te interesa?</b><p>Escríbenos y agendamos una visita.</p>
-          <a class="btn btn-wa" href="${waUrl(msg)}" ${CFG.whatsapp ? 'target="_blank" rel="noopener"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.6l4.7-1.2A9.7 9.7 0 1 0 12 2.2zm-3.3 5.7c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.4-.3-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5h-.5z"/></svg>Preguntar por WhatsApp</a>
-          <button class="btn btn-borde" type="button" id="compartir">Compartir</button></div>
+          <button class="btn btn-rec${(p.recorrido || []).length ? '' : ' sin'}" type="button" id="ver-rec" ${(p.recorrido || []).length ? '' : 'disabled title="Esta propiedad aún no tiene recorrido 3D"'}>${ICO_REC}Recorrido 3D</button>
+          <a class="btn btn-wa" href="${waUrl(msg)}" ${CFG.whatsapp ? 'target="_blank" rel="noopener"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.4 21.6l4.7-1.2A9.7 9.7 0 1 0 12 2.2zm-3.3 5.7c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.4-.3-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5h-.5z"/></svg>Preguntar por WhatsApp</a></div>
       </div></div></div>`;
     d.hidden = false; document.body.classList.add('bloq');
     const img = d.querySelector('.principal'), minis = [], pts = [], gal = d.querySelector('.gal2');
@@ -1198,7 +1258,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
         capa.addEventListener('click', (ev) => { if (ev.target === capa || ev.target.closest('.vid-x')) quitar(); });
         document.addEventListener('keydown', esc1, true); document.body.appendChild(capa); }); }
     d.querySelector('.cerrar').onclick = cerrar; teclaGal = fotos.length > 1 ? (e) => { if (e.key === 'ArrowRight') ir(i + 1); if (e.key === 'ArrowLeft') ir(i - 1); } : null;
-    $('compartir').onclick = async () => { const u = location.href; try { if (navigator.share) await navigator.share({ title: p.nombre || 'Propiedad', url: u }); else { await navigator.clipboard.writeText(u); $('compartir').textContent = 'Enlace copiado ✓'; } } catch (e) {} };
+    if ((p.recorrido || []).length) $('ver-rec').onclick = () => verRecorrido(p);
     if (p.lat != null && gEstado === 'si') setTimeout(() => {
       const vistos = (window.__mapaVisto = window.__mapaVisto || []); const animar = !vistos.includes(p.id); if (animar) vistos.push(p.id);
       const m = new google.maps.Map($('mapa-ficha'), Object.assign({ center: { lat: p.lat, lng: p.lng }, zoom: animar ? 11 : 17.5, isFractionalZoomEnabled: true }, opcG));
