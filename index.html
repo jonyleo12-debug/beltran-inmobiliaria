@@ -1211,12 +1211,12 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
           clickHandlerFunc: () => visor.loadScene(dest.id) }; }).filter(Boolean) }; });
     visor = P.viewer('rec-pano', { default: { firstScene: lista[0].id, sceneFadeDuration: 700, autoLoad: true, showZoomCtrl: false, compass: false, strings: { loadingLabel: 'Cargando…' } }, scenes });
     visor.on('scenechange', marcar); marcar(lista[0].id);
-    // With a mouse, the room strip stays hidden until the pointer rests near the bottom edge for 3 seconds.
+    // With a mouse, the room strip stays hidden until the pointer moves to the bottom edge.
     if (tira && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       capa.classList.add('tira-oculta'); let t3 = null;
       capa.addEventListener('mousemove', (ev) => {
         const abajo = ev.clientY > innerHeight - 110 || tira.contains(ev.target);
-        if (abajo) { if (!t3 && capa.classList.contains('tira-oculta')) t3 = setTimeout(() => { capa.classList.remove('tira-oculta'); t3 = null; }, 3000); }
+        if (abajo) { capa.classList.remove('tira-oculta'); }
         else { clearTimeout(t3); t3 = null; capa.classList.add('tira-oculta'); }
       }, true);
       capa.addEventListener('mouseleave', () => { clearTimeout(t3); t3 = null; capa.classList.add('tira-oculta'); });
