@@ -1196,12 +1196,17 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   function recFov(base, el) { const r = el && el.clientWidth ? el.clientWidth / el.clientHeight : innerWidth / innerHeight; if (r >= 1) return base; const g = Math.PI / 180; return Math.round(2 * Math.atan(Math.tan(base * g / 2) * Math.max(r, .35)) / g); }
   // Shapes placed in the app (circle, square, Beltrán logo covering the tripod).
   function figHtml(f) { const s = Math.max(10, Math.min(1200, Number(f.s) || 120)), c = /^#[0-9a-f]{6}$/i.test(f.c || '') ? f.c : '#161c35';
-    return `<i class="rec-fig-f ${f.t === 'cuadrado' ? 'cuad' : 'redo'}" data-p="${Number(f.p) || 0}" data-y="${Number(f.y) || 0}" style="width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;background:${c}">${f.t === 'logo' ? '<img src="assets/logo-tripode.png" alt="">' : ''}</i>`; }
+    return `<i class="rec-fig-f ${f.t === 'cuadrado' ? 'cuad' : 'redo'}" data-p="${Number(f.p) || 0}" data-y="${Number(f.y) || 0}" data-r="${Number(f.r) || 0}" style="width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;background:${c}">${f.t === 'logo' ? '<img src="assets/logo-tripode.png" alt="">' : ''}</i>`; }
   // Figures grow and shrink exactly like the photo when zooming (Pannellum's own scale lags behind, uncovering the tripod).
   function figEscala(visor, cont) {
     const yo = {}; cont.figLoop = yo; const g = Math.PI / 180, paso = () => { if (!cont.isConnected || cont.figLoop !== yo) return; try {
       const hf = visor.getHfov(), vp = visor.getPitch() * g, vy = visor.getYaw(), W = cont.clientWidth || 1000, base = (W / 1000) * Math.tan(50 * g) / Math.tan(hf * g / 2);
-      cont.querySelectorAll('.rec-fig-f').forEach((el) => { const p = Number(el.dataset.p) * g, dy = (Number(el.dataset.y) - vy) * g; const h = Math.sin(p) * Math.sin(vp) + Math.cos(p) * Math.cos(vp) * Math.cos(dy); el.style.transform = 'scale(' + (base / Math.max(h, .25)).toFixed(4) + ')'; });
+      // Same projection as Pannellum; the figure turns with the photo (glued to the floor/wall) plus the angle chosen in the app.
+      const k = Math.tan(hf * g / 2), pro = (pd, yd) => { const f = Math.sin(pd * g), c = Math.cos(pd * g), d = Math.sin(vp), e = Math.cos(vp), dd = (vy - yd) * g, gg = Math.cos(dd), h = f * d + c * gg * e;
+        return [-W / k * Math.sin(dd) * c / h / 2, -W / k * (f * e - c * gg * d) / h / 2, h]; };
+      cont.querySelectorAll('.rec-fig-f').forEach((el) => { const pd = Number(el.dataset.p), yd = Number(el.dataset.y), [x0, y0, h] = pro(pd, yd), arriba = pd < 89.5, [x1, y1] = pro(pd + (arriba ? .5 : -.5), yd);
+        const rot = Math.atan2(y1 - y0, x1 - x0) / g + (arriba ? 90 : -90) + (Number(el.dataset.r) || 0);
+        el.style.transform = 'rotate(' + rot.toFixed(2) + 'deg) scale(' + (base / Math.max(h, .25)).toFixed(4) + ')'; });
     } catch (e) {} requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
   }
