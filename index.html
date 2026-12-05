@@ -763,6 +763,8 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .rec-tira span { padding: 0 2px 4px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rec-tira button.act { border-color: #ff8a3d; color: #fff; }
 .rec-err { color: #fff; text-align: center; margin-top: 40vh; }
+.rec-capa .rec-tira { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: rgba(11,16,36,.88); transition: transform .35s ease, opacity .35s ease; }
+.rec-capa.tira-oculta .rec-tira { transform: translateY(100%); opacity: 0; pointer-events: none; }
 .rec-hs { width: 0; height: 0; }
 .rec-hs > svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 9px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.88); color: #161c35; box-shadow: 0 4px 14px rgba(0,0,0,.4); transition: transform .2s; cursor: pointer; }
 .rec-hs:hover > svg { transform: scale(1.12); }
@@ -1209,6 +1211,16 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
           clickHandlerFunc: () => visor.loadScene(dest.id) }; }).filter(Boolean) }; });
     visor = P.viewer('rec-pano', { default: { firstScene: lista[0].id, sceneFadeDuration: 700, autoLoad: true, showZoomCtrl: false, compass: false, strings: { loadingLabel: 'Cargando…' } }, scenes });
     visor.on('scenechange', marcar); marcar(lista[0].id);
+    // With a mouse, the room strip stays hidden until the pointer rests near the bottom edge for 3 seconds.
+    if (tira && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      capa.classList.add('tira-oculta'); let t3 = null;
+      capa.addEventListener('mousemove', (ev) => {
+        const abajo = ev.clientY > innerHeight - 110 || tira.contains(ev.target);
+        if (abajo) { if (!t3 && capa.classList.contains('tira-oculta')) t3 = setTimeout(() => { capa.classList.remove('tira-oculta'); t3 = null; }, 3000); }
+        else { clearTimeout(t3); t3 = null; capa.classList.add('tira-oculta'); }
+      }, true);
+      capa.addEventListener('mouseleave', () => { clearTimeout(t3); t3 = null; capa.classList.add('tira-oculta'); });
+    }
   }
   // Detail view (#p/<id>): gallery, data, description, services, map and WhatsApp.
   let mapaFicha = null, teclaGal = null;
