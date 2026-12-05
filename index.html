@@ -769,6 +769,9 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .rec-hs > svg { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 9px; box-sizing: border-box; border-radius: 50%; background: rgba(255,255,255,.88); color: #161c35; box-shadow: 0 4px 14px rgba(0,0,0,.4); transition: transform .2s; cursor: pointer; }
 .rec-hs:hover > svg { transform: scale(1.12); }
 .rec-hs > span { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); white-space: nowrap; font: 600 12px/1 sans-serif; background: rgba(18,23,43,.82); color: #fff; padding: 5px 8px; border-radius: 6px; pointer-events: none; }
+/* 360 tour: no loading box; the previous photo stays and fades out once the next one is ready. */
+.pnlm-load-box { display: none !important; }
+.pnlm-render-container > img { transition-timing-function: ease-in-out !important; }
 </style>
 </head>
 <body>
@@ -1209,7 +1212,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
       hotSpots: (e.flechas || []).map((f, k) => { const dest = lista.find((q) => q.id === f.a); if (!dest) return null;
         return { id: e.id + '-' + k, pitch: Number(f.p) || 0, yaw: Number(f.y) || 0, cssClass: 'rec-hs', createTooltipFunc: (div, nom) => { div.innerHTML = ICO_FLECHA + `<span>${esc(nom)}</span>`; }, createTooltipArgs: nombre(dest),
           clickHandlerFunc: () => visor.loadScene(dest.id) }; }).filter(Boolean) }; });
-    visor = P.viewer('rec-pano', { default: { firstScene: lista[0].id, sceneFadeDuration: 700, autoLoad: true, showZoomCtrl: false, compass: false, strings: { loadingLabel: 'Cargando…' } }, scenes });
+    visor = P.viewer('rec-pano', { default: { firstScene: lista[0].id, sceneFadeDuration: 1100, autoLoad: true, showZoomCtrl: false, compass: false, strings: { loadingLabel: 'Cargando…' } }, scenes });
     visor.on('scenechange', marcar); marcar(lista[0].id);
     // With a mouse, the room strip stays hidden until the pointer moves to the bottom edge.
     if (tira && matchMedia('(hover: hover) and (pointer: fine)').matches) {
