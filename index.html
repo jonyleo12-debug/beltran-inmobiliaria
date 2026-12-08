@@ -777,6 +777,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 /* 360 tour: no loading box; the previous photo stays and fades out once the next one is ready. */
 .pnlm-load-box { display: none !important; }
 .pnlm-render-container > img { transition-timing-function: ease-in-out !important; }
+.lote-et { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 3px 8px; border-radius: 8px; background: rgba(22,28,53,.78); color: #fff; font: 700 11px/1.2 Montserrat, system-ui, sans-serif; text-align: center; pointer-events: none; } .lote-et small { display: block; font-weight: 500; font-size: 10.5px; opacity: .9; }
 </style>
 </head>
 <body>
@@ -1149,6 +1150,21 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   function poligonoG(m, p) {
     return new google.maps.Polygon({ map: m, paths: p.poligono.map((q) => ({ lat: q.lat, lng: q.lng })), strokeColor: (promoDe(p) || {}).c || '#2e51a1', strokeWeight: 2, fillColor: (promoDe(p) || {}).c || '#2e51a1', fillOpacity: .3, clickable: false });
   }
+  // Lots of a subdivided terrain: white cut lines, and on the ficha a label per lot.
+  const fmtM2 = (n) => Number(n || 0).toLocaleString('es-EC') + ' m²';
+  function lotesG(m, p, etiquetas) {
+    const out = [];
+    (p.cortes || []).forEach((c) => out.push(new google.maps.Polyline({ map: m, path: [c.a, c.b], strokeColor: '#ffffff', strokeOpacity: .95, strokeWeight: 2, clickable: false })));
+    if (etiquetas) (p.lotes || []).forEach((l) => { const o = new google.maps.OverlayView(), pos = new google.maps.LatLng(l.lat, l.lng);
+      o.onAdd = function () { const d = document.createElement('div'); d.className = 'lote-et'; d.innerHTML = `<b>${esc(l.n)}</b><small>${fmtM2(l.m2)}</small>`; this.div = d; this.getPanes().overlayLayer.appendChild(d); };
+      o.draw = function () { const q = this.getProjection().fromLatLngToDivPixel(pos); if (q) { this.div.style.left = q.x + 'px'; this.div.style.top = q.y + 'px'; } };
+      o.onRemove = function () { this.div && this.div.remove(); }; o.setMap(m); out.push(o); });
+    return out;
+  }
+  function lotesL(m, p, etiquetas) {
+    (p.cortes || []).forEach((c) => L.polyline([[c.a.lat, c.a.lng], [c.b.lat, c.b.lng]], { color: '#ffffff', weight: 2, opacity: .95, interactive: false }).addTo(m));
+    if (etiquetas) (p.lotes || []).forEach((l) => L.marker([l.lat, l.lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="lote-et"><b>${esc(l.n)}</b><small>${fmtM2(l.m2)}</small></div>`, iconSize: [0, 0] }) }).addTo(m));
+  }
   const LIMPIO = [{ featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }, { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] }, { featureType: 'landscape', stylers: [{ saturation: -60 }, { lightness: 20 }] }, { featureType: 'water', stylers: [{ saturation: -30 }, { lightness: 10 }] }];
   const opcG = { styles: LIMPIO, mapTypeControl: true, mapTypeControlOptions: { mapTypeIds: ['roadmap', 'hybrid'] }, streetViewControl: false, gestureHandling: 'greedy', clickableIcons: false };
   async function pintarMapaG(vs) {
@@ -1156,7 +1172,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     gCosas.forEach((c) => c.setMap(null)); gCosas = [];
     const con = vs.filter((p) => p.lat != null && p.lng != null), b = new google.maps.LatLngBounds();
     con.forEach((p) => {
-      if ((p.poligono || []).length > 2) gCosas.push(poligonoG(mapa, p));
+      if ((p.poligono || []).length > 2) { gCosas.push(poligonoG(mapa, p)); gCosas.push(...lotesG(mapa, p, false)); }
       gCosas.push(pinG(mapa, p, (e) => { if (e) e.stopPropagation(); popMapa(p); })); b.extend({ lat: p.lat, lng: p.lng });
     });
     if (con.length === 1) { mapa.setCenter(b.getCenter()); mapa.setZoom(16); }
@@ -1175,6 +1191,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     const con = vs.filter((p) => p.lat != null && p.lng != null);
     con.forEach((p) => {
       if ((p.poligono || []).length > 2) L.polygon(p.poligono.map((q) => [q.lat, q.lng]), { color: promoDe(p) ? promoDe(p).c : '#ffffff', fillColor: (promoDe(p) || {}).c || '#f6f7fb', weight: 2, fillOpacity: .35 }).addTo(capa);
+      if ((p.poligono || []).length > 2) lotesL(capa, p, false);
       const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: htmlPin(p), iconSize: [0, 0] }), title: p.nombre || p.tipo }).addTo(capa);
       m.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e); popMapa(p); });
     });
@@ -1302,7 +1319,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     if (p.lat != null && gEstado === 'si') setTimeout(() => {
       const vistos = (window.__mapaVisto = window.__mapaVisto || []); const animar = !vistos.includes(p.id); if (animar) vistos.push(p.id);
       const m = new google.maps.Map($('mapa-ficha'), Object.assign({ center: { lat: p.lat, lng: p.lng }, zoom: animar ? 11 : 17.5, isFractionalZoomEnabled: true }, opcG));
-      let b = null; if ((p.poligono || []).length > 2) { poligonoG(m, p); b = new google.maps.LatLngBounds(); p.poligono.forEach((q) => b.extend(q)); }
+      let b = null; if ((p.poligono || []).length > 2) { poligonoG(m, p); b = new google.maps.LatLngBounds(); p.poligono.forEach((q) => b.extend(q)); lotesG(m, p, true); }
       pinG(m, p);
       // Zoom-in animation from the city down to the property, one level at a time
       if (!animar) { google.maps.event.addListenerOnce(m, 'idle', () => { m.setZoom(17.5); m.setCenter(b ? b.getCenter() : { lat: p.lat, lng: p.lng }); }); }
@@ -1318,7 +1335,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
       const mf = mapaFicha; const fin = () => { if ((p.poligono || []).length > 2) mf.setView(L.latLngBounds(p.poligono.map((q) => [q.lat, q.lng])).getCenter(), 17.5); else mf.setView([p.lat, p.lng], 17.5); };
       if (!animarL) fin(); else setTimeout(() => { if (mapaFicha !== mf) return; if ((p.poligono || []).length > 2) mf.flyTo(L.latLngBounds(p.poligono.map((q) => [q.lat, q.lng])).getCenter(), 17.5, { duration: 5, easeLinearity: .15 }); else mf.flyTo([p.lat, p.lng], 17.5, { duration: 5, easeLinearity: .15 }); }, 500);
       satelite(mapaFicha);
-      if ((p.poligono || []).length > 2) { const pg = L.polygon(p.poligono.map((q) => [q.lat, q.lng]), { color: promoDe(p) ? promoDe(p).c : '#ffffff', fillColor: (promoDe(p) || {}).c || '#f6f7fb', weight: 2, fillOpacity: .35 }).addTo(mapaFicha); }
+      if ((p.poligono || []).length > 2) { const pg = L.polygon(p.poligono.map((q) => [q.lat, q.lng]), { color: promoDe(p) ? promoDe(p).c : '#ffffff', fillColor: (promoDe(p) || {}).c || '#f6f7fb', weight: 2, fillOpacity: .35 }).addTo(mapaFicha); lotesL(mapaFicha, p, true); }
       L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: htmlPin(p), iconSize: [0, 0] }) }).addTo(mapaFicha);
     }, 50);
     document.title = (p.nombre || p.tipo || 'Propiedad') + ' · Beltrán Inmobiliaria';
