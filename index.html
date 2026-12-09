@@ -1156,14 +1156,14 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     const out = [];
     (p.cortes || []).forEach((c) => out.push(new google.maps.Polyline({ map: m, path: [c.a, c.b], strokeColor: '#ffffff', strokeOpacity: .95, strokeWeight: 2, clickable: false })));
     if (etiquetas) (p.lotes || []).forEach((l) => { const o = new google.maps.OverlayView(), pos = new google.maps.LatLng(l.lat, l.lng);
-      o.onAdd = function () { const d = document.createElement('div'); d.className = 'lote-et'; d.innerHTML = `<b>${esc(l.n)}</b><small>${fmtM2(l.m2)}</small>`; this.div = d; this.getPanes().overlayLayer.appendChild(d); };
+      o.onAdd = function () { const d = document.createElement('div'); d.className = 'lote-et'; d.innerHTML = `<b>${esc(l.n)}</b>`; this.div = d; this.getPanes().overlayLayer.appendChild(d); };
       o.draw = function () { const q = this.getProjection().fromLatLngToDivPixel(pos); if (q) { this.div.style.left = q.x + 'px'; this.div.style.top = q.y + 'px'; } };
       o.onRemove = function () { this.div && this.div.remove(); }; o.setMap(m); out.push(o); });
     return out;
   }
   function lotesL(m, p, etiquetas) {
     (p.cortes || []).forEach((c) => L.polyline([[c.a.lat, c.a.lng], [c.b.lat, c.b.lng]], { color: '#ffffff', weight: 2, opacity: .95, interactive: false }).addTo(m));
-    if (etiquetas) (p.lotes || []).forEach((l) => L.marker([l.lat, l.lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="lote-et"><b>${esc(l.n)}</b><small>${fmtM2(l.m2)}</small></div>`, iconSize: [0, 0] }) }).addTo(m));
+    if (etiquetas) (p.lotes || []).forEach((l) => L.marker([l.lat, l.lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="lote-et"><b>${esc(l.n)}</b></div>`, iconSize: [0, 0] }) }).addTo(m));
   }
   const LIMPIO = [{ featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }, { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] }, { featureType: 'landscape', stylers: [{ saturation: -60 }, { lightness: 20 }] }, { featureType: 'water', stylers: [{ saturation: -30 }, { lightness: 10 }] }];
   const opcG = { styles: LIMPIO, mapTypeControl: true, mapTypeControlOptions: { mapTypeIds: ['roadmap', 'hybrid'] }, streetViewControl: false, gestureHandling: 'greedy', clickableIcons: false };
