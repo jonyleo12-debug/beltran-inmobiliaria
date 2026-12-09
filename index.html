@@ -453,6 +453,8 @@ body.bloq .wa-flota, body.bloq .arriba, body.menu .wa-flota, body.menu .arriba {
 .sp-pts { position: absolute; left: clamp(20px, 4vw, 40px); bottom: 58px; display: flex; gap: 8px; z-index: 2; animation: entra .8s .3s var(--suavizado) both; }
 .sp-pts button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 9px; background: rgba(255,255,255,.5); cursor: pointer; transition: width .3s, background .3s; }
 .sp-pts button[aria-current="true"] { width: 26px; background: #fff; }
+.gal2 .p-pts { gap: 12px; } .gal2 .p-pts button { width: 14px; height: 14px; border-radius: 14px; } .gal2 .p-pts button[aria-current="true"] { width: 42px; }
+.ficha > .gal2 .p-pts { bottom: clamp(70px, 8vw, 92px); }
 .sp-card.activa { outline: 2px solid var(--acento); outline-offset: -2px; }
 .sp-img { transition: background-image .6s; } .sp-img.cambia > * { animation: entra .6s var(--suavizado) both; } .sp-img.cambia::after { animation: zoomPortada 9s ease-out both; }
 .sp-car::-webkit-scrollbar { display: none; }
