@@ -202,9 +202,9 @@ section { padding: 96px 0; scroll-margin-top: 60px; }
 .pin-casa { position: absolute; left: 0; top: 0; transform: translate(-17px, -39px); display: flex; align-items: flex-start; white-space: nowrap; cursor: pointer; }
 .pin-casa svg { flex: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); transition: transform .12s; transform-origin: 17px 39px; }
 .pin-casa .pill-t { margin: 3px 0 0 -3px; background: #fff; color: #1b1b1d; font: 700 12.5px var(--cuerpo); padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, .28); transition: background .12s, color .12s; }
-.pin-casa:hover { z-index: 2; } .pin-casa:hover svg { transform: scale(1.15); } .pin-casa:hover .pill-t { background: #2e51a1; color: #fff; }
+.pin-casa:hover { z-index: 2; } .pin-casa:hover svg { transform: scale(1.15); } .pin-casa:hover .pill-t { background: #ff8a3d; color: #fff; }
 .pin-casa.Vendida .pill-t { background: #ddd; color: #666; }
-.pin-casa.activo { z-index: 3; } .pin-casa.activo svg { transform: scale(1.25) translateY(-3px); } .pin-casa.activo .pill-t { background: #2e51a1; color: #fff; }
+.pin-casa.activo { z-index: 3; } .pin-casa.activo svg { transform: scale(1.25) translateY(-3px); } .pin-casa.activo .pill-t { background: #ff8a3d; color: #fff; }
 
 /* About + value cards */
 .nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 44px; }
@@ -1142,7 +1142,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   }
   function cerrarPop() { const box = $('mapa-pop'); if (box) box.hidden = true; }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarPop(); });
-  const htmlPin = (p) => `<div class="pin-casa ${esc(p.estado)}${promoDe(p) ? ' promo' : ''}" data-id="${esc(p.id)}" style="${promoDe(p) ? '--promo:' + promoDe(p).c : ''}"><svg viewBox="0 0 34 40" width="34" height="40" aria-hidden="true"><path d="M17 39s-13-12.6-13-22.2A13 13 0 0 1 30 16.8C30 26.4 17 39 17 39z" fill="${(promoDe(p) || {}).c || PIN_COLOR[p.estado] || '#2e51a1'}" stroke="#fff" stroke-width="2"/><path transform="translate(8.6 8.2) scale(.7)" fill="#fff" fill-rule="evenodd" d="${GLIFOS[p.tipo] || GLIFOS.Otro}"/></svg>${p.precio ? `<span class="pill-t">${precioCorto(p.precio)}</span>` : ''}</div>`;
+  const htmlPin = (p) => `<div class="pin-casa ${esc(p.estado)}${promoDe(p) ? ' promo' : ''}" data-id="${esc(p.id)}" style="${promoDe(p) ? '--promo:' + promoDe(p).c : ''}"><svg viewBox="0 0 34 40" width="34" height="40" aria-hidden="true"><path d="M17 39s-13-12.6-13-22.2A13 13 0 0 1 30 16.8C30 26.4 17 39 17 39z" fill="${(promoDe(p) || {}).c || PIN_COLOR[p.estado] || '#ff8a3d'}" stroke="#fff" stroke-width="2"/><path transform="translate(8.6 8.2) scale(.7)" fill="#fff" fill-rule="evenodd" d="${GLIFOS[p.tipo] || GLIFOS.Otro}"/></svg>${p.precio ? `<span class="pill-t">${precioCorto(p.precio)}</span>` : ''}</div>`;
   function pinG(m, p, click) {
     const o = new google.maps.OverlayView(), pos = new google.maps.LatLng(p.lat, p.lng);
     o.onAdd = function () { const d = document.createElement('div'); d.style.cssText = 'position:absolute;cursor:pointer'; d.innerHTML = htmlPin(p); d.title = p.nombre || p.tipo || ''; if (click) d.addEventListener('click', click); this.div = d; this.getPanes().overlayMouseTarget.appendChild(d); };
