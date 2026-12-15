@@ -629,7 +629,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .cform .acepto input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--acento); }
 .cform .enviar { grid-column: 1 / -1; justify-self: start; margin-top: 6px; padding: 18px 54px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #d5dcf6, var(--acento) 45%, var(--acento-2)); color: #161c35; font: 700 16px var(--titulos); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .2s; }
 .cform .enviar:hover { transform: translateY(-2px); }
-.cform .aviso { grid-column: 1 / -1; margin: 0; color: #f3b0b0; font-size: 14px; min-height: 1em; }
+.cform .aviso { grid-column: 1 / -1; margin: 0; color: #f3b0b0; font-size: 14px; min-height: 1em; } .cform .aviso.ok { color: #9fe0b5; }
 .cform-mapa { height: 100%; min-height: 460px; border-radius: 6px; overflow: hidden; background: #161c35; }
 .cform-mapa iframe { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; }
 @media (max-width: 900px) { .cform { grid-template-columns: 1fr; } .cform form { grid-template-columns: 1fr; } .cform-mapa, .cform-mapa iframe { min-height: 320px; } }
@@ -967,15 +967,18 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     if (caja) { const q = encodeURIComponent(CFG.oficina || 'Puyo, Pastaza, Ecuador'); caja.innerHTML = `<iframe title="Ubicación de Beltrán Inmobiliaria" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe>`; }
     const f = $('cform'); if (!f) return;
     f.addEventListener('submit', (e) => {
-      e.preventDefault(); const d = Object.fromEntries(new FormData(f)); const av = $('cform-aviso');
+      e.preventDefault(); const d = Object.fromEntries(new FormData(f)); const av = $('cform-aviso'); av.classList.remove('ok');
       if (!String(d.nombre || '').trim() || !String(d.telefono || '').trim()) { av.textContent = 'Escribe al menos tu nombre y tu teléfono.'; return; }
       if (!d.acepto) { av.textContent = 'Marca la casilla para que podamos contactarte.'; return; }
       av.textContent = '';
       const l = [`Hola, soy ${[d.nombre, d.apellido].map((x) => String(x || '').trim()).filter(Boolean).join(' ')}.`];
       if (d.asunto) l.push(`Asunto: ${d.asunto}`); if (d.mensaje) l.push('', d.mensaje); l.push('', `Teléfono: ${d.telefono}`); if (d.correo) l.push(`Correo: ${d.correo}`);
       const msg = l.join('\n');
+      // Also leave the lead in the office app (CRM), so the agent can answer even if WhatsApp is not sent.
+      try { const own = (props.find((x) => x.owner) || {}).owner; if (own) { const cut = (v, n) => String(v || '').trim().slice(0, n), F = { owner: own, nombre: cut(d.nombre, 80), apellido: cut(d.apellido, 80), telefono: cut(d.telefono, 30), correo: cut(d.correo, 120), asunto: cut(d.asunto, 160), mensaje: cut(d.mensaje, 3000), creado: new Date().toISOString(), pagina: cut(location.pathname + location.hash, 200) };
+        fetch(`https://firestore.googleapis.com/v1/projects/${CFG.proyecto}/databases/(default)/documents/publico/${CFG.sitio}/leads`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: Object.fromEntries(Object.entries(F).map(([k, v]) => [k, { stringValue: v }])) }), keepalive: true }).catch(() => {}); } } catch (e) {}
       if (CFG.whatsapp) window.open(waUrl(msg), '_blank', 'noopener'); else if (CFG.correo) location.href = `mailto:${CFG.correo}?subject=${encodeURIComponent(d.asunto || 'Contacto desde la web')}&body=${encodeURIComponent(msg)}`;
-      f.reset();
+      f.reset(); av.classList.add('ok'); av.textContent = '¡Gracias! Recibimos tus datos y te contactaremos muy pronto.';
     });
   })();
 
