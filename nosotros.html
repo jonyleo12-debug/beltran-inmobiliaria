@@ -744,6 +744,24 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .dest-puntos i.act, .sp-tabs button::after { background: var(--papaya); }
 .sp-tabs button[aria-pressed="true"] { color: var(--papaya); }
 .cab nav a.enl::after { background: var(--papaya); }
+
+/* Menú: principales a la vista, el resto en "Más" */
+.cab nav .mas { position: relative; display: inline-flex; }
+.cab nav .mas-b { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; cursor: pointer; font: 500 15px var(--cuerpo); color: rgba(255, 255, 255, .82); padding: 6px 0; }
+.cab nav .mas-b:hover, .cab nav .mas.abierto .mas-b { color: #fff; }
+.cab nav .mas-b svg { width: 14px; height: 14px; transition: transform .25s; }
+.cab nav .mas.abierto .mas-b svg { transform: rotate(180deg); }
+.cab nav .mas-pop { position: absolute; top: calc(100% + 14px); right: -18px; min-width: 200px; display: grid; gap: 2px; padding: 10px; border-radius: 16px; background: rgba(15, 20, 42, .97); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8); backdrop-filter: blur(16px); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s; }
+.cab nav .mas-pop::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.cab nav .mas:hover .mas-pop, .cab nav .mas.abierto .mas-pop, .cab nav .mas:focus-within .mas-pop { opacity: 1; visibility: visible; transform: none; }
+.cab nav .mas-pop a.enl { padding: 10px 14px; border-radius: 10px; white-space: nowrap; }
+.cab nav .mas-pop a.enl::after { display: none; }
+.cab nav .mas-pop a.enl:hover { background: rgba(255, 255, 255, .07); }
+@media (max-width: 860px) {
+  .cab nav .mas, .cab nav .mas-pop { display: contents; opacity: 1; visibility: visible; transform: none; }
+  .cab nav .mas-b { display: none; }
+  .cab nav .mas-pop a.enl { padding: 6px 0; border-radius: 0; background: none !important; }
+}
 </style>
 <style>
 .nos-main { padding-top: 84px; min-height: 100vh; }
@@ -764,10 +782,8 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
       <a class="enl" href="./#propiedades">Propiedades</a>
       <a class="enl" href="./#mapa-sec">Mapa</a>
       <a class="enl" href="./#nosotros">Nosotros</a>
-      <a class="enl" href="./#servicios">Servicios</a>
       <a class="enl" href="./#contacto">Contacto</a>
-      <a class="enl" href="seguimiento.html">Mi proceso</a>
-      <a class="enl" href="registro.html">Regístrate</a>
+      <span class="mas"><button type="button" class="mas-b" aria-expanded="false" aria-haspopup="true">Más<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="mas-pop"><a class="enl" href="./#servicios">Servicios</a><a class="enl" href="seguimiento.html">Mi proceso</a><a class="enl" href="registro.html">Regístrate</a></span></span>
       <a class="btn btn-acento wa-link" href="./#contacto" data-msg="Hola, quisiera agendar una visita.">Agenda una visita<span class="fl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
     </nav>
   </div>
@@ -822,6 +838,13 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   const cab = $('cab'); cab.classList.add('solida', 'logo-ver');
   const hamb = $('hamb'); hamb.addEventListener('click', () => { const on = document.body.classList.toggle('menu'); hamb.setAttribute('aria-expanded', String(on)); hamb.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú'); });
   $('menu').addEventListener('click', (e) => { if (e.target.closest('a')) document.body.classList.remove('menu'); });
+})();
+</script>
+<script>
+(() => { const m = document.querySelector('.cab nav .mas'); if (!m) return; const b = m.querySelector('.mas-b');
+  b.addEventListener('click', (e) => { e.stopPropagation(); const on = m.classList.toggle('abierto'); b.setAttribute('aria-expanded', String(on)); });
+  document.addEventListener('click', (e) => { if (!m.contains(e.target)) { m.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { m.classList.remove('abierto'); b.setAttribute('aria-expanded', 'false'); } });
 })();
 </script>
 </body>
