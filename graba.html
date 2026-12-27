@@ -1220,6 +1220,12 @@ body:has(.gb) { background: #f6f7fb; }
 .gb-pf-ceja { background: none; color: #ff8a3d; }
 @media (min-width: 901px) { .gb-pf-pant .gb-pronto { padding-left: 24%; } }
 @media (max-width: 900px) { .gb-dots { left: 0; bottom: 44px; } .gb-dots button { border-color: #8a90a3; } }
+
+@media (min-width: 901px) {
+  .gb-pf-foto .gb-dots { left: 0; right: 0; bottom: clamp(22px, 2.6vw, 46px); }
+  .gb-pf-foto .gb-dots button { border-color: #161c35; }
+  .gb-pf-foto .gb-dots button[aria-current="true"] { border-color: #ff8a3d; }
+}
 </style>
 </head>
 <body>
@@ -1329,7 +1335,7 @@ body:has(.gb) { background: #f6f7fb; }
     const partes = String(g.nombre || '').trim().split(/\s+/);
     $('gb-pf-nom').innerHTML = partes.length > 1 ? esc(partes[0]) + '<br>' + esc(partes.slice(1).join(' ')) : esc(partes[0]);
     $('gb-pf-num').textContent = String(k + 1).padStart(2, '0');
-    $('gb-pf-foto').innerHTML = g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.nombre)}">` : `<span class="silueta">${SIL}</span>`;
+    $('gb-pf-foto').innerHTML = (g.foto ? `<img src="${esc(g.foto)}" alt="${esc(g.nombre)}">` : `<span class="silueta">${SIL}</span>`); if (dots && mqD.matches) $('gb-pf-foto').appendChild(dots);
     $('gb-pf-rol').textContent = g.rol || 'Modelo';
     $('gb-pf-frase').textContent = g.frase || 'Recorro cada propiedad para que la conozcas como si estuvieras ahí: los espacios, la luz y cada detalle que hace especial a tu futuro hogar.';
     perfil.classList.remove('cambia'); void perfil.offsetWidth; perfil.classList.add('cambia');
@@ -1339,6 +1345,9 @@ body:has(.gb) { background: #f6f7fb; }
   };
   const dots = $('gb-dots');
   dots.innerHTML = gente.map((g, i) => `<button type="button" aria-label="${pend(g) ? 'Modelo ' + (i + 1) : esc(g.nombre)}"></button>`).join('');
+  const mqD = matchMedia('(min-width: 901px)');
+  const ubicarDots = () => { (mqD.matches ? $('gb-pf-foto') : perfil).appendChild(dots); };
+  ubicarDots(); mqD.addEventListener('change', ubicarDots);
   dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...dots.children].indexOf(b), true); });
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...tabs.children].indexOf(b), false); });
   tabs.addEventListener('keydown', (e) => {
