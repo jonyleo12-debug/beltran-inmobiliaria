@@ -812,6 +812,26 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .cform select:focus { border-color: var(--acento); }
 .cform select option { color: #161c35; background: #fff; }
 @media (max-width: 560px) { .cf-tabs { display: flex; } .cf-tabs button { flex: 1; padding: 11px 10px; } }
+
+/* Sección Regístrate en la portada: fondo blanco hielo, sin mapa (2026-12-26) */
+.reg-sec { background: #f6f7fb; color: #1c2340; color-scheme: light; border-top: 1px solid rgba(28,35,64,.08); }
+.reg-sec .cform { grid-template-columns: 1fr; max-width: 780px; }
+.reg-cab { text-align: center; }
+.reg-cab span { display: block; font: 500 15px var(--titulos); letter-spacing: .12em; text-transform: uppercase; color: #5d6684; }
+.reg-cab h2 { margin: 10px 0 0; font: 400 clamp(46px, 7vw, 84px)/.95 var(--display); letter-spacing: .02em; color: #161c35; text-transform: uppercase; }
+.reg-cab i { display: block; width: 86px; height: 4px; margin: 18px auto 22px; background: var(--papaya); }
+.reg-cab p { margin: 0; color: #5d6684; }
+.reg-sec .cf-tabs { display: flex; width: max-content; max-width: 100%; margin: 30px auto 0; background: #fff; border: 1px solid rgba(28,35,64,.12); box-shadow: 0 10px 30px -20px rgba(22,28,53,.35); }
+.reg-sec .cf-tabs button { color: #161c35; } .reg-sec .cf-tabs button.on { color: #1a1208; }
+.reg-sec .cform input:not([type=checkbox]), .reg-sec .cform textarea, .reg-sec .cform select { background-color: #fff; border: 1.5px solid rgba(28,35,64,.18); color: #161c35; }
+.reg-sec .cform input::placeholder, .reg-sec .cform textarea::placeholder { color: #8a90a3; }
+.reg-sec .cform input:focus, .reg-sec .cform textarea:focus, .reg-sec .cform select:focus { border-color: var(--papaya); background-color: #fff; box-shadow: 0 0 0 3px rgba(255,138,61,.15); }
+.reg-sec .cform select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23161c35' stroke-width='2' stroke-linecap='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.reg-sec .cform .cf-sel span { color: #5d6684; }
+.reg-sec .cform .acepto { color: #1c2340; }
+.reg-sec .cform .enviar { justify-self: center; }
+.reg-sec .cform .aviso { text-align: center; color: #c23338; } .reg-sec .cform .aviso.ok { color: #0e8a68; }
+@media (max-width: 560px) { .reg-sec .cf-tabs { width: 100%; } }
 </style>
 </head>
 <body>
@@ -910,10 +930,10 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     </div>
   </section>
 
-  <section id="contacto" class="cform-sec">
+  <section id="contacto" class="cform-sec reg-sec">
     <div class="envoltura cform">
       <div>
-        <h2>Contáctanos<b>Proporciona tus datos</b></h2>
+        <div class="reg-cab"><span>Beltrán Inmobiliaria</span><h2>Regístrate</h2><i></i><p>Déjanos tus datos y un asesor te contactará por WhatsApp o llamada.</p></div>
         <div class="cf-tabs" role="tablist"><button type="button" role="tab" data-t="busco" class="on" aria-selected="true">Busco propiedad</button><button type="button" role="tab" data-t="vendo" aria-selected="false">Quiero vender</button></div>
         <form id="cform" novalidate>
           <input name="nombre" placeholder="Nombre *" maxlength="80" autocomplete="given-name" required>
@@ -933,7 +953,6 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
           <button class="enviar" type="submit">Registrarme</button>
         </form>
       </div>
-      <div class="cform-mapa" id="cform-mapa"></div>
     </div>
   </section>
 </main>
