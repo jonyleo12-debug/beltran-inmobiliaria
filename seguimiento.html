@@ -806,6 +806,20 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .seg-lin p { margin: 0; font-size: 16px; }
 .seg-act { color: var(--suave); font-size: 13px; margin-top: 26px; text-align: center; }
 @media (max-width: 640px) { .seg-prop { grid-template-columns: 1fr; } .seg-form { border-radius: 22px; flex-direction: column; } .seg-form input { text-align: center; } .seg-num b { font-size: 36px; } }
+
+/* Mi proceso en fondo blanco hielo (pedido 2026-12-26) */
+body { background: #f6f7fb; }
+.cab, .cab.solida { background: #161c35; }
+.seg-claro { color-scheme: light; --texto: #1c2340; --suave: #5d6684; --linea: rgba(28,35,64,.14); --vidrio: #fff; --fondo: #f6f7fb; background: #f6f7fb; color: #1c2340; }
+.seg-claro .seg-cab .qs-ceja { color: #5d6684; } .seg-claro .seg-cab h1 { color: #161c35; }
+.seg-claro .seg-form { background: #fff; border-color: rgba(28,35,64,.14); box-shadow: 0 14px 34px -22px rgba(22,28,53,.4); }
+.seg-claro .seg-form input { color: #161c35; } .seg-claro .seg-form input::placeholder { color: #8a90a3; }
+.seg-claro .seg-aviso.error { color: #d4571c; }
+.seg-claro .seg-prop, .seg-claro .seg-num div { border-color: rgba(28,35,64,.1); box-shadow: 0 20px 40px -30px rgba(22,28,53,.4); }
+.seg-claro .seg-prop h2 { color: #161c35; }
+.seg-claro .seg-est { background: rgba(18,160,122,.12); color: #0e8a68; } .seg-claro .seg-est.res { background: rgba(212,160,23,.15); color: #9a7208; } .seg-claro .seg-est.vend { background: rgba(229,72,77,.12); color: #c23338; }
+.seg-claro .seg-web { color: #e0661c; }
+.seg-claro .nos-volver { color: #161c35; }
 </style>
 
 </head>
@@ -825,7 +839,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   </div>
 </header>
 
-<main class="nos-main">
+<main class="nos-main seg-claro">
   <section class="seg-sec">
     <div class="envoltura">
       <div class="seg-cab">
