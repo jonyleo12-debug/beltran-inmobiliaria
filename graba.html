@@ -1209,6 +1209,17 @@ body:has(.gb) { background: #f6f7fb; }
   .gb-pf-foto::before { content: ''; position: absolute; z-index: -1; left: 4%; right: 4%; top: -260px; bottom: 0; background: #eceef3; transform: skewX(-18deg); transform-origin: bottom; }
   .gb-pf-foto .silueta, .gb-pf-foto img { position: relative; }
 }
+
+/* 2026-12-26: el video queda abierto siempre, círculos abajo para cambiar de modelo */
+.gb-pf-cerrar, .gb-tabs { display: none !important; }
+.gb-perfil.viendo .gb-pf-num { opacity: 0; }
+.gb-dots { position: absolute; z-index: 10; left: 51%; right: 0; bottom: clamp(22px, 2.4vw, 44px); display: flex; justify-content: center; gap: 14px; }
+.gb-dots button { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid rgba(246, 247, 251, .7); background: transparent; cursor: pointer; transition: background .25s, border-color .25s, transform .25s; }
+.gb-dots button:hover { border-color: #ff8a3d; transform: scale(1.15); }
+.gb-dots button[aria-current="true"] { background: #ff8a3d; border-color: #ff8a3d; }
+.gb-pf-ceja { background: none; color: #ff8a3d; }
+@media (min-width: 901px) { .gb-pf-pant .gb-pronto { padding-left: 24%; } }
+@media (max-width: 900px) { .gb-dots { left: 0; bottom: 44px; } .gb-dots button { border-color: #8a90a3; } }
 </style>
 </head>
 <body>
@@ -1242,6 +1253,7 @@ body:has(.gb) { background: #f6f7fb; }
         <div class="gb-pf-txt"><h4 id="gb-pf-rol"></h4><p id="gb-pf-frase"></p><a class="gb-pf-ver" id="gb-pf-ver" href="#modelos">Ver su grabación</a></div>
         <div class="gb-pf-video" id="gb-pf-video" hidden><button type="button" class="gb-pf-cerrar" id="gb-pf-cerrar" aria-label="Cerrar video">×</button><div class="gb-pf-pant" id="gb-pf-pant"></div></div>
         <div class="gb-tabs" id="gb-tabs" role="tablist" aria-label="Elige un modelo"></div>
+        <div class="gb-dots" id="gb-dots" aria-label="Elige un modelo"></div>
       </div>
     </div>
   </section>
@@ -1321,8 +1333,13 @@ body:has(.gb) { background: #f6f7fb; }
     $('gb-pf-rol').textContent = g.rol || 'Modelo';
     $('gb-pf-frase').textContent = g.frase || 'Recorro cada propiedad para que la conozcas como si estuvieras ahí: los espacios, la luz y cada detalle que hace especial a tu futuro hogar.';
     perfil.classList.remove('cambia'); void perfil.offsetWidth; perfil.classList.add('cambia');
-    cerrarPf();
+    [...dots.children].forEach((b, i) => b.setAttribute('aria-current', String(i === k)));
+    video(g, auto, $('gb-pf-pant'), false);
+    $('gb-pf-video').hidden = false; perfil.classList.add('viendo');
   };
+  const dots = $('gb-dots');
+  dots.innerHTML = gente.map((g, i) => `<button type="button" aria-label="${pend(g) ? 'Modelo ' + (i + 1) : esc(g.nombre)}"></button>`).join('');
+  dots.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...dots.children].indexOf(b), true); });
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) elegir([...tabs.children].indexOf(b), false); });
   tabs.addEventListener('keydown', (e) => {
     const n = gente.length, k = [...tabs.children].indexOf(document.activeElement);
