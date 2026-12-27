@@ -799,6 +799,19 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
   .cab nav .mas-b { display: none; }
   .cab nav .mas-pop a.enl { padding: 6px 0; border-radius: 0; background: none !important; }
 }
+
+/* Contacto = formulario de registro (Busco / Quiero vender), 2026-12-26 */
+.cf-tabs { display: inline-flex; gap: 6px; margin-top: 30px; padding: 5px; border: 1.5px solid rgba(255,255,255,.3); border-radius: 999px; }
+.cf-tabs button { border: 0; border-radius: 999px; padding: 11px 22px; background: transparent; color: #fff; font: 700 12.5px var(--titulos); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.cf-tabs button.on { background: var(--papaya); color: #1a1208; }
+.cform .cf-tabs + form { margin-top: 22px; }
+.cform [hidden] { display: none !important; }
+.cform .cf-sel { position: relative; display: block; }
+.cform .cf-sel span { position: absolute; left: 21px; top: 8px; font: 600 10.5px var(--titulos); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); pointer-events: none; }
+.cform select { width: 100%; height: 100%; min-height: 61px; padding: 24px 44px 8px 20px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.85); color: #fff; font: 500 16px var(--cuerpo); outline: none; appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 16px center/16px no-repeat; cursor: pointer; }
+.cform select:focus { border-color: var(--acento); }
+.cform select option { color: #161c35; background: #fff; }
+@media (max-width: 560px) { .cf-tabs { display: flex; } .cf-tabs button { flex: 1; padding: 11px 10px; } }
 </style>
 </head>
 <body>
@@ -901,16 +914,23 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     <div class="envoltura cform">
       <div>
         <h2>Contáctanos<b>Proporciona tus datos</b></h2>
+        <div class="cf-tabs" role="tablist"><button type="button" role="tab" data-t="busco" class="on" aria-selected="true">Busco propiedad</button><button type="button" role="tab" data-t="vendo" aria-selected="false">Quiero vender</button></div>
         <form id="cform" novalidate>
-          <input name="nombre" placeholder="Nombre" autocomplete="given-name" required>
-          <input name="apellido" placeholder="Apellido" autocomplete="family-name">
-          <input name="telefono" placeholder="Teléfono" type="tel" autocomplete="tel" required>
-          <input name="correo" placeholder="E-mail" type="email" autocomplete="email">
-          <input class="ancho" name="asunto" placeholder="Asunto">
-          <textarea class="ancho" name="mensaje" placeholder="Mensaje"></textarea>
+          <input name="nombre" placeholder="Nombre *" maxlength="80" autocomplete="given-name" required>
+          <input name="apellido" placeholder="Apellido" maxlength="80" autocomplete="family-name">
+          <input name="telefono" placeholder="Teléfono *" maxlength="30" type="tel" inputmode="tel" autocomplete="tel" required>
+          <input name="correo" placeholder="E-mail" maxlength="120" type="email" autocomplete="email">
+          <label class="cf-sel" data-s="busco"><span>¿Qué buscas?</span><select name="tipo"><option>Casa</option><option>Terreno</option><option>Departamento</option><option>Local comercial</option><option>Oficina</option><option>Otro</option></select></label>
+          <input data-s="busco" name="presupuesto" maxlength="20" inputmode="numeric" placeholder="Presupuesto (USD)">
+          <input data-s="busco" class="ancho" name="zona" maxlength="120" placeholder="Zona o barrio de interés">
+          <label class="cf-sel" data-s="vendo" hidden><span>Tipo de propiedad</span><select name="tipoV"><option>Casa</option><option>Terreno</option><option>Departamento</option><option>Local comercial</option><option>Oficina</option><option>Otro</option></select></label>
+          <input data-s="vendo" hidden name="area" maxlength="20" inputmode="numeric" placeholder="Área (m²)">
+          <input data-s="vendo" hidden name="dir" maxlength="160" placeholder="Dirección o sector">
+          <input data-s="vendo" hidden name="precio" maxlength="20" inputmode="numeric" placeholder="Precio que esperas (USD)">
+          <textarea class="ancho" name="mensaje" maxlength="1500" placeholder="Comentario (opcional)"></textarea>
           <label class="acepto"><input type="checkbox" name="acepto" required><span>Deseo ser contactado y acepto que Beltrán Inmobiliaria use estos datos solo para responder mi consulta.</span></label>
           <p class="aviso" id="cform-aviso" role="alert"></p>
-          <button class="enviar" type="submit">Enviar</button>
+          <button class="enviar" type="submit">Registrarme</button>
         </form>
       </div>
       <div class="cform-mapa" id="cform-mapa"></div>
@@ -984,19 +1004,26 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     const caja = $('cform-mapa');
     if (caja) { const q = encodeURIComponent(CFG.oficina || 'Puyo, Pastaza, Ecuador'); caja.innerHTML = `<iframe title="Ubicación de Beltrán Inmobiliaria" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe>`; }
     const f = $('cform'); if (!f) return;
+    let tab = 'busco';
+    const pintarTab = () => { document.querySelectorAll('.cf-tabs button').forEach((b) => { const on = b.dataset.t === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }); f.querySelectorAll('[data-s]').forEach((l) => { l.hidden = l.dataset.s !== tab; }); };
+    document.querySelectorAll('.cf-tabs button').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.t; pintarTab(); }));
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const d = Object.fromEntries(new FormData(f)); const av = $('cform-aviso'); av.classList.remove('ok');
-      if (!String(d.nombre || '').trim() || !String(d.telefono || '').trim()) { av.textContent = 'Escribe al menos tu nombre y tu teléfono.'; return; }
+      const cut = (v, n) => String(v || '').trim().slice(0, n);
+      if (!cut(d.nombre, 80) || cut(d.telefono, 30).replace(/\D/g, '').length < 7) { av.textContent = 'Escribe tu nombre y un teléfono válido.'; return; }
       if (!d.acepto) { av.textContent = 'Marca la casilla para que podamos contactarte.'; return; }
       av.textContent = '';
-      const l = [`Hola, soy ${[d.nombre, d.apellido].map((x) => String(x || '').trim()).filter(Boolean).join(' ')}.`];
-      if (d.asunto) l.push(`Asunto: ${d.asunto}`); if (d.mensaje) l.push('', d.mensaje); l.push('', `Teléfono: ${d.telefono}`); if (d.correo) l.push(`Correo: ${d.correo}`);
-      const msg = l.join('\n');
-      // Also leave the lead in the office app (CRM), so the agent can answer even if WhatsApp is not sent.
-      try { const own = (props.find((x) => x.owner) || {}).owner; if (own) { const cut = (v, n) => String(v || '').trim().slice(0, n), F = { owner: own, nombre: cut(d.nombre, 80), apellido: cut(d.apellido, 80), telefono: cut(d.telefono, 30), correo: cut(d.correo, 120), asunto: cut(d.asunto, 160), mensaje: cut(d.mensaje, 3000), creado: new Date().toISOString(), pagina: cut(location.pathname + location.hash, 200) };
+      const l = [];
+      if (tab === 'busco') { l.push('Busca: ' + d.tipo); if (cut(d.presupuesto, 20)) l.push('Presupuesto: $' + cut(d.presupuesto, 20)); if (cut(d.zona, 120)) l.push('Zona: ' + cut(d.zona, 120)); }
+      else { l.push('Quiere vender: ' + d.tipoV); if (cut(d.area, 20)) l.push('Área: ' + cut(d.area, 20) + ' m²'); if (cut(d.dir, 160)) l.push('Dirección: ' + cut(d.dir, 160)); if (cut(d.precio, 20)) l.push('Precio esperado: $' + cut(d.precio, 20)); }
+      if (cut(d.mensaje, 1500)) l.push('Comentario: ' + cut(d.mensaje, 1500));
+      const asunto = tab === 'busco' ? 'Registro web: busca ' + String(d.tipo).toLowerCase() : 'Registro web: quiere vender ' + String(d.tipoV).toLowerCase();
+      const msg = [`Hola, soy ${[d.nombre, d.apellido].map((x) => String(x || '').trim()).filter(Boolean).join(' ')}. Me registré en la página web.`, '', ...l, '', `Teléfono: ${d.telefono}`].concat(d.correo ? [`Correo: ${d.correo}`] : []).join('\n');
+      // The lead also goes to the office app (CRM), as a web registration.
+      try { const own = (props.find((x) => x.owner) || {}).owner; if (own) { const F = { owner: own, nombre: cut(d.nombre, 80), apellido: cut(d.apellido, 80), telefono: cut(d.telefono, 30), correo: cut(d.correo, 120), asunto, mensaje: l.join('\n').slice(0, 3000), creado: new Date().toISOString(), pagina: 'registro' };
         fetch(`https://firestore.googleapis.com/v1/projects/${CFG.proyecto}/databases/(default)/documents/publico/${CFG.sitio}/leads`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: Object.fromEntries(Object.entries(F).map(([k, v]) => [k, { stringValue: v }])) }), keepalive: true }).catch(() => {}); } } catch (e) {}
-      if (CFG.whatsapp) window.open(waUrl(msg), '_blank', 'noopener'); else if (CFG.correo) location.href = `mailto:${CFG.correo}?subject=${encodeURIComponent(d.asunto || 'Contacto desde la web')}&body=${encodeURIComponent(msg)}`;
-      f.reset(); av.classList.add('ok'); av.textContent = '¡Gracias! Recibimos tus datos y te contactaremos muy pronto.';
+      if (CFG.whatsapp) window.open(waUrl(msg), '_blank', 'noopener'); else if (CFG.correo) location.href = `mailto:${CFG.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(msg)}`;
+      f.reset(); pintarTab(); av.classList.add('ok'); av.textContent = '¡Gracias por registrarte! Te contactaremos muy pronto.';
     });
   })();
 
