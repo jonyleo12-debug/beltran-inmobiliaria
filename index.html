@@ -832,6 +832,13 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
 .reg-sec .cform .enviar { justify-self: center; }
 .reg-sec .cform .aviso { text-align: center; color: #c23338; } .reg-sec .cform .aviso.ok { color: #0e8a68; }
 @media (max-width: 560px) { .reg-sec .cf-tabs { width: 100%; } }
+
+.g-tipo { display: flex; margin: 10px; background: #fff; border-radius: 2px; box-shadow: rgba(0,0,0,.3) 0 1px 4px -1px; overflow: hidden; }
+.g-tipo button { border: 0; background: #fff; padding: 0 17px; height: 40px; font: 500 18px Roboto, Arial, sans-serif; color: #565656; cursor: pointer; }
+.g-tipo button.on { color: #000; }
+.g-tipo button + button { border-left: 1px solid #e6e6e6; }
+.g-tipo button:hover { background: #ebebeb; color: #000; }
+@media (max-width: 640px) { .g-tipo button { height: 34px; padding: 0 12px; font-size: 14px; } }
 </style>
 </head>
 <body>
@@ -1236,9 +1243,16 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     if (etiquetas) (p.lotes || []).forEach((l) => L.marker([l.lat, l.lng], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="lote-et"><b>${esc(l.n)}</b></div>`, iconSize: [0, 0] }) }).addTo(m));
   }
   const LIMPIO = [{ featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }, { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] }, { featureType: 'landscape', stylers: [{ saturation: -60 }, { lightness: 20 }] }, { featureType: 'water', stylers: [{ saturation: -30 }, { lightness: 10 }] }];
-  const opcG = { styles: LIMPIO, mapTypeControl: true, mapTypeControlOptions: { mapTypeIds: ['roadmap', 'hybrid'] }, streetViewControl: false, gestureHandling: 'greedy', clickableIcons: false };
+  const opcG = { styles: LIMPIO, mapTypeControl: false, streetViewControl: false, gestureHandling: 'greedy', clickableIcons: false };
+  // Own "Mapa / Satelital" switch (Google's built-in one says "Híbrido").
+  const tipoCtl = (m) => {
+    const c = document.createElement('div'); c.className = 'g-tipo';
+    c.innerHTML = '<button type="button" data-k="roadmap" class="on">Mapa</button><button type="button" data-k="hybrid">Satelital</button>';
+    c.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; m.setMapTypeId(b.dataset.k); c.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); });
+    m.controls[google.maps.ControlPosition.TOP_LEFT].push(c); return m;
+  };
   async function pintarMapaG(vs) {
-    if (!mapa) { mapa = new google.maps.Map($('mapa'), Object.assign({ center: { lat: -1.4924, lng: -78.0024 }, zoom: 14 }, opcG)); mapa.addListener('click', cerrarPop); }
+    if (!mapa) { mapa = tipoCtl(new google.maps.Map($('mapa'), Object.assign({ center: { lat: -1.4924, lng: -78.0024 }, zoom: 14 }, opcG))); mapa.addListener('click', cerrarPop); }
     gCosas.forEach((c) => c.setMap(null)); gCosas = [];
     const con = vs.filter((p) => p.lat != null && p.lng != null), b = new google.maps.LatLngBounds();
     con.forEach((p) => {
@@ -1388,7 +1402,7 @@ footer .pie b { color: #f6f7fb; font-weight: 500; }
     if ((p.recorrido || []).length) $('ver-rec').onclick = () => verRecorrido(p);
     if (p.lat != null && gEstado === 'si') setTimeout(() => {
       const vistos = (window.__mapaVisto = window.__mapaVisto || []); const animar = !vistos.includes(p.id); if (animar) vistos.push(p.id);
-      const m = new google.maps.Map($('mapa-ficha'), Object.assign({ center: { lat: p.lat, lng: p.lng }, zoom: animar ? 11 : 17.5, isFractionalZoomEnabled: true }, opcG));
+      const m = tipoCtl(new google.maps.Map($('mapa-ficha'), Object.assign({ center: { lat: p.lat, lng: p.lng }, zoom: animar ? 11 : 17.5, isFractionalZoomEnabled: true }, opcG)));
       let b = null; if ((p.poligono || []).length > 2) { poligonoG(m, p); b = new google.maps.LatLngBounds(); p.poligono.forEach((q) => b.extend(q)); lotesG(m, p, true); }
       pinG(m, p);
       // Zoom-in animation from the city down to the property, one level at a time
